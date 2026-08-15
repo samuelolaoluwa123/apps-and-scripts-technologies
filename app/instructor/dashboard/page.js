@@ -14,8 +14,8 @@ const BARS = [
   { month:'Apr', val:0 }, { month:'May', val:0 }, { month:'Jun', val:0 },
 ]
 
-function Card({ children, style }) {
-  return <div style={{ background:'#fff', borderRadius:'14px', border:'1px solid rgba(0,0,0,0.07)', ...style }}>{children}</div>
+function Card({ children, style, className = '' }) {
+  return <div className={`hover-lift ${className}`} style={{ background:'#fff', borderRadius:'14px', border:'1px solid rgba(0,0,0,0.07)', ...style }}>{children}</div>
 }
 
 function SectionHeader({ title, subtitle, action, actionHref }) {
@@ -27,19 +27,25 @@ function SectionHeader({ title, subtitle, action, actionHref }) {
       </div>
       {action && (
         <Link href={actionHref || '#'} style={{ textDecoration:'none' }}>
-          <button style={{ padding:'6px 14px', background:'none', border:'1.5px solid #e2e6ed', borderRadius:'8px', fontSize:'12.5px', fontWeight:600, color:'#1a1a2e', cursor:'pointer' }}>{action}</button>
+          <button className="press-btn" style={{ padding:'6px 14px', background:'none', border:'1.5px solid #e2e6ed', borderRadius:'8px', fontSize:'12.5px', fontWeight:600, color:'#1a1a2e', cursor:'pointer' }}>{action}</button>
         </Link>
       )}
     </div>
   )
 }
 
-function StatCard({ label, value, pill, pillColor, dark }) {
+function StatCard({ icon, label, value, pill, pillColor, dark, className = '' }) {
   const pillBg   = { blue:'rgba(74,158,255,0.15)', green:'rgba(62,232,122,0.15)', amber:'rgba(245,166,35,0.15)', purple:'rgba(140,100,255,0.15)' }
   const pillText = { blue:'#2e87c3', green:'#3ee87a', amber:'#f5a623', purple:'#8c64ff' }
+  const iconBg   = { blue:'rgba(74,158,255,0.12)', green:'rgba(62,232,122,0.12)', amber:'rgba(245,166,35,0.12)', purple:'rgba(140,100,255,0.12)' }
   return (
-    <div style={{ background: dark ? '#1a2d45' : '#fff', borderRadius:'14px', border:'1px solid rgba(0,0,0,0.07)', padding:'20px 22px' }}>
-      <div style={{ fontSize:'10px', fontWeight:700, letterSpacing:'1px', textTransform:'uppercase', color: dark ? 'rgba(255,255,255,0.4)' : '#8a94a6', marginBottom:'8px' }}>{label}</div>
+    <div className={`hover-lift ${className}`} style={{ background: dark ? '#1a2d45' : '#fff', borderRadius:'14px', border:'1px solid rgba(0,0,0,0.07)', padding:'20px 22px' }}>
+      <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'14px' }}>
+        <div style={{ fontSize:'10px', fontWeight:700, letterSpacing:'1px', textTransform:'uppercase', color: dark ? 'rgba(255,255,255,0.4)' : '#8a94a6' }}>{label}</div>
+        {icon && (
+          <div style={{ width:30, height:30, borderRadius:'9px', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'14px', background: dark ? 'rgba(255,255,255,0.08)' : (iconBg[pillColor] || iconBg.blue) }}>{icon}</div>
+        )}
+      </div>
       <div style={{ fontSize:'36px', fontWeight:900, color: dark ? '#fff' : '#1a1a2e', lineHeight:1, marginBottom:'10px' }}>{value}</div>
       <span style={{ display:'inline-block', padding:'3px 10px', borderRadius:'20px', fontSize:'11px', fontWeight:700, background: pillBg[pillColor] || pillBg.blue, color: pillText[pillColor] || pillText.blue }}>{pill}</span>
     </div>
@@ -185,7 +191,7 @@ export default function InstructorDashboard() {
       <DashboardShell role="instructor">
         <div style={{ display:'flex', alignItems:'center', justifyContent:'center', height:'80vh' }}>
           <div style={{ textAlign:'center' }}>
-            <div style={{ fontSize:'32px', marginBottom:'12px' }}>⏳</div>
+            <div className="anim-pulse" style={{ fontSize:'32px', marginBottom:'12px' }}>⏳</div>
             <div style={{ fontSize:'14px', color:'#8a94a6' }}>Loading your dashboard...</div>
           </div>
         </div>
@@ -198,21 +204,29 @@ export default function InstructorDashboard() {
       <div style={{ paddingTop:pad, paddingLeft:pad, paddingRight:pad, paddingBottom:'40px' }}>
 
         {/* Header */}
-        <div style={{ display:'flex', justifyContent:'space-between', alignItems: isMobile ? 'flex-start' : 'center', flexDirection: isMobile ? 'column' : 'row', gap:'12px', marginBottom: isMobile ? '16px' : '24px' }}>
-          <div>
-            <div style={{ fontSize:'11px', fontWeight:700, letterSpacing:'1.5px', color:'#8a94a6', textTransform:'uppercase', marginBottom:'4px' }}>INSTRUCTOR PORTAL</div>
-            <h1 style={{ fontSize: isMobile ? '22px' : '28px', fontWeight:800, color:'#1a1a2e', margin:'0 0 4px', letterSpacing:'-0.5px' }}>
+        <div className="anim-slide-up" style={{
+          position:'relative', overflow:'hidden',
+          background:'linear-gradient(135deg,#0f1b2d 0%,#16273e 55%,#1a2d45 100%)',
+          borderRadius:'18px', padding: isMobile ? '22px 20px' : '30px 32px',
+          marginBottom: isMobile ? '16px' : '22px',
+          display:'flex', justifyContent:'space-between', alignItems: isMobile ? 'flex-start' : 'center',
+          flexDirection: isMobile ? 'column' : 'row', gap:'16px',
+        }}>
+          <div className="anim-pulse" style={{ position:'absolute', top:-90, right:-60, width:260, height:260, borderRadius:'50%', background:'radial-gradient(circle,rgba(46,135,195,0.22),transparent 70%)', pointerEvents:'none' }} />
+          <div style={{ position:'relative' }}>
+            <div style={{ fontSize:'11px', fontWeight:700, letterSpacing:'1.5px', color:'rgba(255,255,255,0.4)', textTransform:'uppercase', marginBottom:'6px' }}>Instructor Portal</div>
+            <h1 style={{ fontSize: isMobile ? '22px' : '28px', fontWeight:800, color:'#fff', margin:'0 0 6px', letterSpacing:'-0.5px' }}>
               Hello, <span style={{ fontWeight:900 }}>{displayName}</span> 👋
             </h1>
-            <div style={{ fontSize:'13px', color:'#8a94a6' }}>Apps & Scripts Technologies · {courses.length} course{courses.length !== 1 ? 's' : ''}</div>
+            <div style={{ fontSize:'13px', color:'rgba(255,255,255,0.55)' }}>Apps & Scripts Technologies · {courses.length} course{courses.length !== 1 ? 's' : ''}</div>
           </div>
           {!isMobile && (
-            <div style={{ display:'flex', gap:'10px', flexShrink:0 }}>
+            <div style={{ position:'relative', display:'flex', gap:'10px', flexShrink:0 }}>
               <Link href="/instructor/settings" style={{ textDecoration:'none' }}>
-                <button style={{ padding:'9px 18px', background:'#fff', border:'1.5px solid #e2e6ed', borderRadius:'10px', fontSize:'13px', fontWeight:600, color:'#1a1a2e', cursor:'pointer' }}>Settings</button>
+                <button className="press-btn" style={{ padding:'9px 18px', background:'rgba(255,255,255,0.08)', border:'1.5px solid rgba(255,255,255,0.15)', borderRadius:'10px', fontSize:'13px', fontWeight:600, color:'#fff', cursor:'pointer' }}>Settings</button>
               </Link>
               <Link href="/instructor/create-course" style={{ textDecoration:'none' }}>
-                <button style={{ padding:'9px 18px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', fontSize:'13px', fontWeight:700, color:'#fff', cursor:'pointer', boxShadow:'0 4px 14px rgba(74,158,255,0.35)' }}>+ Create course</button>
+                <button className="press-btn" style={{ padding:'9px 18px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', fontSize:'13px', fontWeight:700, color:'#fff', cursor:'pointer', boxShadow:'0 4px 14px rgba(46,135,195,0.35)' }}>+ Create course</button>
               </Link>
             </div>
           )}
@@ -220,47 +234,51 @@ export default function InstructorDashboard() {
 
         {/* Stats */}
         <div style={{ display:'grid', gridTemplateColumns:statsGrid, gap, marginBottom:gap }}>
-          <StatCard label="Total Students"    value={totalStudents.toLocaleString()} pill={totalStudents > 0 ? 'Enrolled' : 'None yet'}   pillColor="blue"   dark />
-          <StatCard label="Your Courses"      value={courses.length}                  pill={`${publishedCount} published`}                   pillColor="green"  />
-          <StatCard label="Gross Revenue"     value="₦0"                             pill="Courses are free"                                pillColor="amber"  />
-          <StatCard label="Your Share (40%)"  value="₦0"                             pill="Paystack in Phase D"                             pillColor="purple" />
+          <StatCard icon="👥" className="anim-scale-in d1" label="Total Students"    value={totalStudents.toLocaleString()} pill={totalStudents > 0 ? 'Enrolled' : 'None yet'}   pillColor="blue"   dark />
+          <StatCard icon="📚" className="anim-scale-in d2" label="Your Courses"      value={courses.length}                  pill={`${publishedCount} published`}                   pillColor="green"  />
+          <StatCard icon="💵" className="anim-scale-in d3" label="Gross Revenue"     value="₦0"                             pill="Courses are free"                                pillColor="amber"  />
+          <StatCard icon="🤝" className="anim-scale-in d4" label="Your Share (40%)"  value="₦0"                             pill="Paystack in Phase D"                             pillColor="purple" />
         </div>
 
         {/* Body */}
-        <div style={{ display:'grid', gridTemplateColumns:twoCol, gap }}>
+        <div style={{ display:'grid', gridTemplateColumns:twoCol, gap, alignItems:'start' }}>
 
           {/* LEFT */}
           <div style={{ display:'flex', flexDirection:'column', gap }}>
 
             {/* Enrollment chart placeholder */}
-            <Card style={{ padding:cardPad }}>
+            <Card className="anim-slide-up d1" style={{ padding:cardPad }}>
               <SectionHeader title="Monthly enrollments" subtitle="Students joined per month" />
-              <div style={{ display:'flex', alignItems:'flex-end', gap: isMobile ? '8px' : '16px', height:'110px' }}>
+              <div style={{ display:'flex', alignItems:'flex-end', gap: isMobile ? '8px' : '16px', height:'110px', borderBottom:'1px solid #f0f2f5', paddingBottom:'2px' }}>
                 {BARS.map((b, i) => (
                   <div key={b.month} style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'6px', height:'100%', justifyContent:'flex-end' }}>
-                    <div style={{ width:'100%', maxWidth:36, height:'12px', background:'rgba(74,158,255,0.15)', borderRadius:'5px 5px 0 0' }} />
-                    <div style={{ fontSize:'10.5px', color:'#8a94a6' }}>{b.month}</div>
+                    <div className={`bar-rise d${Math.min(i+1,6)}`} style={{ width:'100%', maxWidth:36, height:'12px', background:'rgba(46,135,195,0.18)', borderRadius:'5px 5px 0 0' }} />
                   </div>
                 ))}
               </div>
-              <div style={{ textAlign:'center', marginTop:'10px', fontSize:'12.5px', color:'#b0b8c8' }}>Real enrollment data will appear here as students join</div>
+              <div style={{ display:'flex', gap: isMobile ? '8px' : '16px', marginTop:'6px' }}>
+                {BARS.map(b => (
+                  <div key={b.month} style={{ flex:1, textAlign:'center', fontSize:'10.5px', color:'#8a94a6' }}>{b.month}</div>
+                ))}
+              </div>
+              <div className="anim-fade-in d2" style={{ textAlign:'center', marginTop:'10px', fontSize:'12.5px', color:'#b0b8c8' }}>Real enrollment data will appear here as students join</div>
             </Card>
 
             {/* My Courses */}
-            <Card style={{ padding:cardPad }}>
+            <Card className="anim-slide-up d2" style={{ padding:cardPad }}>
               <SectionHeader title="My courses" subtitle="Your published and draft courses" action="Create new" actionHref="/instructor/create-course" />
               {courses.length === 0 ? (
-                <div style={{ textAlign:'center', padding:'28px 0' }}>
+                <div className="anim-fade-in" style={{ textAlign:'center', padding:'28px 0' }}>
                   <div style={{ fontSize:'36px', marginBottom:'10px' }}>📚</div>
                   <div style={{ fontWeight:600, fontSize:'14px', color:'#1a1a2e', marginBottom:'6px' }}>No courses yet</div>
                   <div style={{ fontSize:'13px', color:'#8a94a6', marginBottom:'16px' }}>Create your first course to get started</div>
                   <Link href="/instructor/create-course" style={{ textDecoration:'none' }}>
-                    <button style={{ padding:'9px 20px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'13px', cursor:'pointer' }}>+ Create Course</button>
+                    <button className="press-btn" style={{ padding:'9px 20px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'13px', cursor:'pointer' }}>+ Create Course</button>
                   </Link>
                 </div>
               ) : (
                 courses.map((c, i) => (
-                  <div key={c.id} style={{ display:'flex', alignItems:'center', gap:'12px', paddingBottom: i < courses.length-1 ? '14px' : '0', marginBottom: i < courses.length-1 ? '14px' : '0', borderBottom: i < courses.length-1 ? '1px solid #f5f5f5' : 'none' }}>
+                  <div key={c.id} className="row-hover" style={{ display:'flex', alignItems:'center', gap:'12px', paddingBottom: i < courses.length-1 ? '14px' : '0', marginBottom: i < courses.length-1 ? '14px' : '0', borderBottom: i < courses.length-1 ? '1px solid #f5f5f5' : 'none' }}>
                     <div style={{ width:38, height:38, borderRadius:'10px', flexShrink:0, background: c.gradient || 'linear-gradient(135deg,#2e87c3,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'16px' }}>
                       {c.icon || '📚'}
                     </div>
@@ -279,7 +297,7 @@ export default function InstructorDashboard() {
             </Card>
 
             {/* Revenue split info */}
-            <Card style={{ padding:cardPad }}>
+            <Card className="anim-slide-up d3" style={{ padding:cardPad }}>
               <SectionHeader title="Revenue split" subtitle="Per registration when pricing is enabled" />
               {[
                 { label:'Your earnings (Tutor)',      pct:'40%', color:'#2e87c3' },
@@ -297,23 +315,23 @@ export default function InstructorDashboard() {
             </Card>
 
             {/* Quiz Scheduling — Phase D, Feature 1 */}
-            <Card style={{ padding:cardPad }}>
+            <Card className="anim-slide-up d1" style={{ padding:cardPad }}>
               <QuizScheduleManager quizzes={quizzes} onUpdated={handleQuizUpdated} />
             </Card>
 
             {/* Lesson Videos — Phase D, Feature 2 */}
-            <Card style={{ padding:cardPad }}>
+            <Card className="anim-slide-up d2" style={{ padding:cardPad }}>
               <LessonVideoManager lessons={videoLessons} onUpdated={handleVideoUpdated} />
             </Card>
 
             {/* AI Quiz Generator — Phase D, Feature 3 */}
-            <Card style={{ padding:cardPad }}>
+            <Card className="anim-slide-up d3" style={{ padding:cardPad }}>
               <AIQuizGenerator quizzes={quizzes} />
             </Card>
 
             {/* Live Classes */}
             {courses.length > 0 && (
-              <Card style={{ padding:cardPad }}>
+              <Card className="anim-slide-up d4" style={{ padding:cardPad }}>
                 <LiveClassManager courseId={courses[0].id} courseTitle={courses[0].title} userId={userId} />
               </Card>
             )}
@@ -323,16 +341,16 @@ export default function InstructorDashboard() {
           <div style={{ display:'flex', flexDirection:'column', gap }}>
 
             {/* Recent enrollments */}
-            <Card style={{ padding:cardPad }}>
+            <Card className="anim-slide-up d1" style={{ padding:cardPad }}>
               <SectionHeader title="Recent enrollments" subtitle="Students who joined your course" />
               {recentEnrollments.length === 0 ? (
-                <div style={{ textAlign:'center', padding:'24px 0' }}>
+                <div className="anim-fade-in" style={{ textAlign:'center', padding:'24px 0' }}>
                   <div style={{ fontSize:'32px', marginBottom:'8px' }}>👥</div>
                   <div style={{ fontSize:'13px', color:'#8a94a6' }}>No enrollments yet. Share your course link to get students!</div>
                 </div>
               ) : (
                 recentEnrollments.map((enr, i) => (
-                  <div key={enr.id} style={{ display:'flex', alignItems:'center', gap:'12px', paddingBottom: i < recentEnrollments.length-1 ? '12px' : '0', marginBottom: i < recentEnrollments.length-1 ? '12px' : '0', borderBottom: i < recentEnrollments.length-1 ? '1px solid #f5f5f5' : 'none' }}>
+                  <div key={enr.id} className="row-hover" style={{ display:'flex', alignItems:'center', gap:'12px', paddingBottom: i < recentEnrollments.length-1 ? '12px' : '0', marginBottom: i < recentEnrollments.length-1 ? '12px' : '0', borderBottom: i < recentEnrollments.length-1 ? '1px solid #f5f5f5' : 'none' }}>
                     <div style={{ width:34, height:34, borderRadius:'50%', flexShrink:0, background:'#1e3a5f', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700, color:'#2e87c3' }}>
                       {enr.student?.full_name?.charAt(0) || '?'}
                     </div>
@@ -349,7 +367,7 @@ export default function InstructorDashboard() {
             </Card>
 
             {/* Quick actions */}
-            <Card style={{ padding:cardPad }}>
+            <Card className="anim-slide-up d2" style={{ padding:cardPad }}>
               <SectionHeader title="Quick actions" />
               <div style={{ display:'flex', flexDirection:'column', gap:'10px' }}>
                 {[
@@ -359,7 +377,7 @@ export default function InstructorDashboard() {
                   { label:'Update your profile',     href:'/instructor/settings',      icon:'👤', color:'#8c64ff', bg:'rgba(140,100,255,0.08)' },
                 ].map(a => (
                   <Link key={a.label} href={a.href} style={{ textDecoration:'none' }}>
-                    <div style={{ display:'flex', alignItems:'center', gap:'12px', padding:'11px 14px', background:a.bg, borderRadius:'10px', cursor:'pointer' }}>
+                    <div className="row-hover" style={{ display:'flex', alignItems:'center', gap:'12px', padding:'11px 14px', background:a.bg, borderRadius:'10px', cursor:'pointer' }}>
                       <span style={{ fontSize:'18px' }}>{a.icon}</span>
                       <span style={{ fontSize:'13.5px', fontWeight:600, color:a.color }}>{a.label}</span>
                     </div>
@@ -371,10 +389,10 @@ export default function InstructorDashboard() {
             {isMobile && (
               <div style={{ display:'flex', gap:'10px' }}>
                 <Link href="/instructor/settings" style={{ textDecoration:'none', flex:1 }}>
-                  <button style={{ width:'100%', padding:'11px', background:'#fff', border:'1.5px solid #e2e6ed', borderRadius:'10px', fontSize:'13px', fontWeight:600, color:'#1a1a2e', cursor:'pointer' }}>Settings</button>
+                  <button className="press-btn" style={{ width:'100%', padding:'11px', background:'#fff', border:'1.5px solid #e2e6ed', borderRadius:'10px', fontSize:'13px', fontWeight:600, color:'#1a1a2e', cursor:'pointer' }}>Settings</button>
                 </Link>
                 <Link href="/instructor/create-course" style={{ textDecoration:'none', flex:1 }}>
-                  <button style={{ width:'100%', padding:'11px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', fontSize:'13px', fontWeight:700, color:'#fff', cursor:'pointer' }}>+ Create</button>
+                  <button className="press-btn" style={{ width:'100%', padding:'11px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', fontSize:'13px', fontWeight:700, color:'#fff', cursor:'pointer' }}>+ Create</button>
                 </Link>
               </div>
             )}

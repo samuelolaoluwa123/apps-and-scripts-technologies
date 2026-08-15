@@ -133,6 +133,7 @@ export default function LiveClassManager({ courseId, courseTitle, userId }) {
         {!showForm && (
           <button
             onClick={() => setShowForm(true)}
+            className="press-btn"
             style={{ background: '#2e87c3', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 16px', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}
           >
             + Schedule Class
@@ -144,7 +145,7 @@ export default function LiveClassManager({ courseId, courseTitle, userId }) {
       </p>
 
       {showForm && (
-        <div style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 12, padding: isMobile ? 16 : 20, marginBottom: 16 }}>
+        <div className="anim-slide-up" style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 12, padding: isMobile ? 16 : 20, marginBottom: 16 }}>
           <div style={{ marginBottom: 10 }}>
             <label style={{ fontSize: 12, fontWeight: 600, color: '#1a1a2e', display: 'block', marginBottom: 4 }}>Title</label>
             <input type="text" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} placeholder="e.g. Week 3 Live Q&A" style={inputStyle} />
@@ -169,16 +170,16 @@ export default function LiveClassManager({ courseId, courseTitle, userId }) {
           </div>
 
           {error && (
-            <div style={{ background: 'rgba(232,64,64,0.08)', border: '1px solid rgba(232,64,64,0.25)', borderRadius: 8, padding: '9px 13px', fontSize: 12.5, color: '#e84040', marginBottom: 12 }}>
+            <div className="anim-fade-in" style={{ background: 'rgba(232,64,64,0.08)', border: '1px solid rgba(232,64,64,0.25)', borderRadius: 8, padding: '9px 13px', fontSize: 12.5, color: '#e84040', marginBottom: 12 }}>
               {error}
             </div>
           )}
 
           <div style={{ display: 'flex', gap: 10 }}>
-            <button onClick={handleSave} disabled={saving} style={{ background: 'linear-gradient(135deg,#2e87c3,#1d5a82)', color: '#fff', border: 'none', borderRadius: 8, padding: '9px 20px', fontSize: 13, fontWeight: 700, cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1 }}>
+            <button onClick={handleSave} disabled={saving} className="press-btn" style={{ background: 'linear-gradient(135deg,#2e87c3,#1d5a82)', color: '#fff', border: 'none', borderRadius: 8, padding: '9px 20px', fontSize: 13, fontWeight: 700, cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1 }}>
               {saving ? 'Saving...' : editingId ? 'Update Class' : 'Schedule Class'}
             </button>
-            <button onClick={resetForm} style={{ background: 'none', border: '1.5px solid #e2e6ed', borderRadius: 8, padding: '9px 20px', fontSize: 13, fontWeight: 600, color: '#8a94a6', cursor: 'pointer' }}>
+            <button onClick={resetForm} className="press-btn" style={{ background: 'none', border: '1.5px solid #e2e6ed', borderRadius: 8, padding: '9px 20px', fontSize: 13, fontWeight: 600, color: '#8a94a6', cursor: 'pointer' }}>
               Cancel
             </button>
           </div>
@@ -186,14 +187,14 @@ export default function LiveClassManager({ courseId, courseTitle, userId }) {
       )}
 
       {loading ? (
-        <div style={{ color: '#8a94a6', fontSize: 13 }}>Loading...</div>
+        <div className="anim-pulse" style={{ color: '#8a94a6', fontSize: 13 }}>Loading...</div>
       ) : classes.length === 0 ? (
-        <div style={{ color: '#8a94a6', fontSize: 13 }}>No live classes scheduled yet.</div>
+        <div className="anim-fade-in" style={{ color: '#8a94a6', fontSize: 13 }}>No live classes scheduled yet.</div>
       ) : (
-        classes.map(lc => {
+        classes.map((lc, i) => {
           const isPast = new Date(lc.scheduled_end).getTime() < now
           return (
-            <div key={lc.id} style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 12, padding: isMobile ? 14 : 16, marginBottom: 10, opacity: isPast ? 0.6 : 1 }}>
+            <div key={lc.id} className={`hover-lift anim-fade-in d${Math.min(i+1,6)}`} style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 12, padding: isMobile ? 14 : 16, marginBottom: 10, opacity: isPast ? 0.6 : 1 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontWeight: 700, fontSize: 13.5, color: '#1a1a2e' }}>{lc.title}{isPast && <span style={{ marginLeft: 8, fontSize: 10.5, fontWeight: 700, color: '#8a94a6' }}>PAST</span>}</div>
@@ -202,8 +203,8 @@ export default function LiveClassManager({ courseId, courseTitle, userId }) {
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
-                  <button onClick={() => startEdit(lc)} style={{ background: 'rgba(74,158,255,0.1)', border: 'none', borderRadius: 6, padding: '5px 10px', fontSize: 11.5, fontWeight: 600, color: '#2e87c3', cursor: 'pointer' }}>Edit</button>
-                  <button onClick={() => handleDelete(lc.id)} style={{ background: 'rgba(232,64,64,0.08)', border: 'none', borderRadius: 6, padding: '5px 10px', fontSize: 11.5, fontWeight: 600, color: '#e84040', cursor: 'pointer' }}>Delete</button>
+                  <button onClick={() => startEdit(lc)} className="press-btn" style={{ background: 'rgba(74,158,255,0.1)', border: 'none', borderRadius: 6, padding: '5px 10px', fontSize: 11.5, fontWeight: 600, color: '#2e87c3', cursor: 'pointer' }}>Edit</button>
+                  <button onClick={() => handleDelete(lc.id)} className="press-btn" style={{ background: 'rgba(232,64,64,0.08)', border: 'none', borderRadius: 6, padding: '5px 10px', fontSize: 11.5, fontWeight: 600, color: '#e84040', cursor: 'pointer' }}>Delete</button>
                 </div>
               </div>
             </div>

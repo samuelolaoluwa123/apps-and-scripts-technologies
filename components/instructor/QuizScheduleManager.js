@@ -129,7 +129,7 @@ export default function QuizScheduleManager({ quizzes, onUpdated }) {
       )}
 
       {quizzes.map((q) => (
-        <div key={q.id} style={cardStyle}>
+        <div key={q.id} className="hover-lift" style={cardStyle}>
           <div style={{ fontWeight: 600, color: '#1a1a2e', marginBottom: 12 }}>
             {q.title}
           </div>
@@ -165,6 +165,7 @@ export default function QuizScheduleManager({ quizzes, onUpdated }) {
           <button
             onClick={() => handleSave(q.id)}
             disabled={savingId === q.id}
+            className="press-btn"
             style={{
               backgroundColor: '#2e87c3',
               color: '#ffffff',
@@ -185,12 +186,12 @@ export default function QuizScheduleManager({ quizzes, onUpdated }) {
           </button>
 
           {savedId === q.id && (
-            <div style={{ color: '#3ee87a', fontSize: 13, marginTop: 8 }}>
+            <div className="anim-fade-in" style={{ color: '#3ee87a', fontSize: 13, marginTop: 8 }}>
               Saved.
             </div>
           )}
           {errorId === q.id && (
-            <div style={{ color: '#e84040', fontSize: 13, marginTop: 8 }}>
+            <div className="anim-fade-in" style={{ color: '#e84040', fontSize: 13, marginTop: 8 }}>
               Check both dates are set and closes is after opens.
             </div>
           )}

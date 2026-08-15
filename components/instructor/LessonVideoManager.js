@@ -110,6 +110,7 @@ export default function LessonVideoManager({ lessons, onUpdated }) {
       {visibleLessons.map(lesson => (
         <div
           key={lesson.id}
+          className="hover-lift"
           style={{
             backgroundColor: '#ffffff',
             border: '1px solid rgba(0,0,0,0.07)',
@@ -145,6 +146,7 @@ export default function LessonVideoManager({ lessons, onUpdated }) {
                 <button
                   onClick={() => handleSave(lesson.id)}
                   disabled={savingId === lesson.id}
+                  className="press-btn"
                   style={{
                     backgroundColor: '#2e87c3',
                     color: '#ffffff',
@@ -167,10 +169,10 @@ export default function LessonVideoManager({ lessons, onUpdated }) {
               </div>
 
               {savedId === lesson.id && (
-                <div style={{ color: '#3ee87a', fontSize: 12.5, marginTop: 6 }}>Saved.</div>
+                <div className="anim-fade-in" style={{ color: '#3ee87a', fontSize: 12.5, marginTop: 6 }}>Saved.</div>
               )}
               {errorId === lesson.id && (
-                <div style={{ color: '#e84040', fontSize: 12.5, marginTop: 6 }}>
+                <div className="anim-fade-in" style={{ color: '#e84040', fontSize: 12.5, marginTop: 6 }}>
                   That does not look like a valid YouTube URL. Leave blank to clear.
                 </div>
               )}

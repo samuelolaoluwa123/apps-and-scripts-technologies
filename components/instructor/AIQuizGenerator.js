@@ -205,6 +205,7 @@ export default function AIQuizGenerator({ quizzes }) {
           <button
             onClick={handleGenerate}
             disabled={generating}
+            className={generating ? 'anim-pulse press-btn' : 'press-btn'}
             style={{
               marginTop: 18, backgroundColor: '#2e87c3', color: '#fff', border: 'none',
               borderRadius: 8, padding: '10px 22px', fontWeight: 700, fontSize: 13.5,
@@ -216,12 +217,12 @@ export default function AIQuizGenerator({ quizzes }) {
         </div>
 
         {genError && (
-          <div style={{ marginTop: 12, background: 'rgba(232,64,64,0.08)', border: '1px solid rgba(232,64,64,0.25)', borderRadius: 8, padding: '10px 14px', fontSize: 12.5, color: '#e84040' }}>
+          <div className="anim-fade-in" style={{ marginTop: 12, background: 'rgba(232,64,64,0.08)', border: '1px solid rgba(232,64,64,0.25)', borderRadius: 8, padding: '10px 14px', fontSize: 12.5, color: '#e84040' }}>
             {genError}
           </div>
         )}
         {publishResult?.success && (
-          <div style={{ marginTop: 12, background: 'rgba(62,232,122,0.1)', border: '1px solid rgba(62,232,122,0.3)', borderRadius: 8, padding: '10px 14px', fontSize: 12.5, color: '#1a9c4e' }}>
+          <div className="anim-fade-in" style={{ marginTop: 12, background: 'rgba(62,232,122,0.1)', border: '1px solid rgba(62,232,122,0.3)', borderRadius: 8, padding: '10px 14px', fontSize: 12.5, color: '#1a9c4e' }}>
             ✓ Published {publishResult.count} questions successfully.
           </div>
         )}
@@ -233,16 +234,16 @@ export default function AIQuizGenerator({ quizzes }) {
             <h3 style={{ fontSize: 14.5, fontWeight: 700, color: '#1a1a2e', margin: 0 }}>
               Review {draftQuestions.length} questions before publishing
             </h3>
-            <button onClick={addQuestion} style={{ background: 'rgba(74,158,255,0.1)', border: '1.5px solid #2e87c3', borderRadius: 8, color: '#2e87c3', padding: '6px 14px', fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}>
+            <button onClick={addQuestion} className="press-btn" style={{ background: 'rgba(74,158,255,0.1)', border: '1.5px solid #2e87c3', borderRadius: 8, color: '#2e87c3', padding: '6px 14px', fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}>
               + Add Question
             </button>
           </div>
 
           {draftQuestions.map((q, qi) => (
-            <div key={qi} style={{ backgroundColor: '#fff', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 12, padding: isMobile ? 14 : 18, marginBottom: 12 }}>
+            <div key={qi} className={`hover-lift anim-fade-in d${Math.min(qi+1,6)}`} style={{ backgroundColor: '#fff', border: '1px solid rgba(0,0,0,0.07)', borderRadius: 12, padding: isMobile ? 14 : 18, marginBottom: 12 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, marginBottom: 10 }}>
                 <span style={{ fontSize: 11, fontWeight: 700, color: '#8a94a6' }}>QUESTION {qi + 1}</span>
-                <button onClick={() => deleteQuestion(qi)} style={{ background: 'none', border: 'none', color: '#e84040', fontSize: 11.5, fontWeight: 600, cursor: 'pointer' }}>
+                <button onClick={() => deleteQuestion(qi)} className="press-btn" style={{ background: 'none', border: 'none', color: '#e84040', fontSize: 11.5, fontWeight: 600, cursor: 'pointer' }}>
                   Delete
                 </button>
               </div>
@@ -285,6 +286,7 @@ export default function AIQuizGenerator({ quizzes }) {
           <button
             onClick={handlePublish}
             disabled={publishing}
+            className="press-btn"
             style={{
               width: '100%', padding: 13, background: publishing ? '#8fb8e8' : 'linear-gradient(135deg,#3ee87a,#1ab55c)',
               border: 'none', borderRadius: 10, color: '#fff', fontWeight: 700, fontSize: 14,
