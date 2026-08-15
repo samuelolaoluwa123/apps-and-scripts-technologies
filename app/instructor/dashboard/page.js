@@ -36,7 +36,7 @@ function SectionHeader({ title, subtitle, action, actionHref }) {
 
 function StatCard({ label, value, pill, pillColor, dark }) {
   const pillBg   = { blue:'rgba(74,158,255,0.15)', green:'rgba(62,232,122,0.15)', amber:'rgba(245,166,35,0.15)', purple:'rgba(140,100,255,0.15)' }
-  const pillText = { blue:'#4a9eff', green:'#3ee87a', amber:'#f5a623', purple:'#8c64ff' }
+  const pillText = { blue:'#2e87c3', green:'#3ee87a', amber:'#f5a623', purple:'#8c64ff' }
   return (
     <div style={{ background: dark ? '#1a2d45' : '#fff', borderRadius:'14px', border:'1px solid rgba(0,0,0,0.07)', padding:'20px 22px' }}>
       <div style={{ fontSize:'10px', fontWeight:700, letterSpacing:'1px', textTransform:'uppercase', color: dark ? 'rgba(255,255,255,0.4)' : '#8a94a6', marginBottom:'8px' }}>{label}</div>
@@ -204,7 +204,7 @@ export default function InstructorDashboard() {
             <h1 style={{ fontSize: isMobile ? '22px' : '28px', fontWeight:800, color:'#1a1a2e', margin:'0 0 4px', letterSpacing:'-0.5px' }}>
               Hello, <span style={{ fontWeight:900 }}>{displayName}</span> 👋
             </h1>
-            <div style={{ fontSize:'13px', color:'#8a94a6' }}>Apps & Scripts Summer Bootcamp · {courses.length} course{courses.length !== 1 ? 's' : ''}</div>
+            <div style={{ fontSize:'13px', color:'#8a94a6' }}>Apps & Scripts Technologies · {courses.length} course{courses.length !== 1 ? 's' : ''}</div>
           </div>
           {!isMobile && (
             <div style={{ display:'flex', gap:'10px', flexShrink:0 }}>
@@ -212,7 +212,7 @@ export default function InstructorDashboard() {
                 <button style={{ padding:'9px 18px', background:'#fff', border:'1.5px solid #e2e6ed', borderRadius:'10px', fontSize:'13px', fontWeight:600, color:'#1a1a2e', cursor:'pointer' }}>Settings</button>
               </Link>
               <Link href="/instructor/create-course" style={{ textDecoration:'none' }}>
-                <button style={{ padding:'9px 18px', background:'linear-gradient(135deg,#4a9eff,#2563eb)', border:'none', borderRadius:'10px', fontSize:'13px', fontWeight:700, color:'#fff', cursor:'pointer', boxShadow:'0 4px 14px rgba(74,158,255,0.35)' }}>+ Create course</button>
+                <button style={{ padding:'9px 18px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', fontSize:'13px', fontWeight:700, color:'#fff', cursor:'pointer', boxShadow:'0 4px 14px rgba(74,158,255,0.35)' }}>+ Create course</button>
               </Link>
             </div>
           )}
@@ -255,13 +255,13 @@ export default function InstructorDashboard() {
                   <div style={{ fontWeight:600, fontSize:'14px', color:'#1a1a2e', marginBottom:'6px' }}>No courses yet</div>
                   <div style={{ fontSize:'13px', color:'#8a94a6', marginBottom:'16px' }}>Create your first course to get started</div>
                   <Link href="/instructor/create-course" style={{ textDecoration:'none' }}>
-                    <button style={{ padding:'9px 20px', background:'linear-gradient(135deg,#4a9eff,#2563eb)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'13px', cursor:'pointer' }}>+ Create Course</button>
+                    <button style={{ padding:'9px 20px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'13px', cursor:'pointer' }}>+ Create Course</button>
                   </Link>
                 </div>
               ) : (
                 courses.map((c, i) => (
                   <div key={c.id} style={{ display:'flex', alignItems:'center', gap:'12px', paddingBottom: i < courses.length-1 ? '14px' : '0', marginBottom: i < courses.length-1 ? '14px' : '0', borderBottom: i < courses.length-1 ? '1px solid #f5f5f5' : 'none' }}>
-                    <div style={{ width:38, height:38, borderRadius:'10px', flexShrink:0, background: c.gradient || 'linear-gradient(135deg,#4a9eff,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'16px' }}>
+                    <div style={{ width:38, height:38, borderRadius:'10px', flexShrink:0, background: c.gradient || 'linear-gradient(135deg,#2e87c3,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'16px' }}>
                       {c.icon || '📚'}
                     </div>
                     <div style={{ flex:1, minWidth:0 }}>
@@ -282,7 +282,7 @@ export default function InstructorDashboard() {
             <Card style={{ padding:cardPad }}>
               <SectionHeader title="Revenue split" subtitle="Per registration when pricing is enabled" />
               {[
-                { label:'Your earnings (Tutor)',      pct:'40%', color:'#4a9eff' },
+                { label:'Your earnings (Tutor)',      pct:'40%', color:'#2e87c3' },
                 { label:'Apps & Scripts (Platform)',  pct:'50%', color:'#8c64ff' },
                 { label:'LMS Developer',              pct:'10%', color:'#3ee87a' },
               ].map(item => (
@@ -333,7 +333,7 @@ export default function InstructorDashboard() {
               ) : (
                 recentEnrollments.map((enr, i) => (
                   <div key={enr.id} style={{ display:'flex', alignItems:'center', gap:'12px', paddingBottom: i < recentEnrollments.length-1 ? '12px' : '0', marginBottom: i < recentEnrollments.length-1 ? '12px' : '0', borderBottom: i < recentEnrollments.length-1 ? '1px solid #f5f5f5' : 'none' }}>
-                    <div style={{ width:34, height:34, borderRadius:'50%', flexShrink:0, background:'#1e3a5f', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700, color:'#4a9eff' }}>
+                    <div style={{ width:34, height:34, borderRadius:'50%', flexShrink:0, background:'#1e3a5f', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700, color:'#2e87c3' }}>
                       {enr.student?.full_name?.charAt(0) || '?'}
                     </div>
                     <div style={{ flex:1, minWidth:0 }}>
@@ -353,7 +353,7 @@ export default function InstructorDashboard() {
               <SectionHeader title="Quick actions" />
               <div style={{ display:'flex', flexDirection:'column', gap:'10px' }}>
                 {[
-                  { label:'Create a new course',     href:'/instructor/create-course', icon:'➕', color:'#4a9eff', bg:'rgba(74,158,255,0.08)' },
+                  { label:'Create a new course',     href:'/instructor/create-course', icon:'➕', color:'#2e87c3', bg:'rgba(74,158,255,0.08)' },
                   { label:'View course listing',     href:'/courses',                  icon:'📚', color:'#3ee87a', bg:'rgba(62,232,122,0.08)' },
                   { label:'Payout settings',         href:'/instructor/settings',      icon:'💰', color:'#f5a623', bg:'rgba(245,166,35,0.08)' },
                   { label:'Update your profile',     href:'/instructor/settings',      icon:'👤', color:'#8c64ff', bg:'rgba(140,100,255,0.08)' },
@@ -374,7 +374,7 @@ export default function InstructorDashboard() {
                   <button style={{ width:'100%', padding:'11px', background:'#fff', border:'1.5px solid #e2e6ed', borderRadius:'10px', fontSize:'13px', fontWeight:600, color:'#1a1a2e', cursor:'pointer' }}>Settings</button>
                 </Link>
                 <Link href="/instructor/create-course" style={{ textDecoration:'none', flex:1 }}>
-                  <button style={{ width:'100%', padding:'11px', background:'linear-gradient(135deg,#4a9eff,#2563eb)', border:'none', borderRadius:'10px', fontSize:'13px', fontWeight:700, color:'#fff', cursor:'pointer' }}>+ Create</button>
+                  <button style={{ width:'100%', padding:'11px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', fontSize:'13px', fontWeight:700, color:'#fff', cursor:'pointer' }}>+ Create</button>
                 </Link>
               </div>
             )}

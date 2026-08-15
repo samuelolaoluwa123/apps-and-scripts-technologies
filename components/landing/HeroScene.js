@@ -7,7 +7,7 @@ import { Float, Line, Sparkles } from '@react-three/drei'
    (blue/green/amber/purple) so the hero ties directly into the brand system
    used everywhere else in the product. */
 const NODES = [
-  { color: '#4a9eff', pos: [2.3, 1.05, 0.1] },   // HTML/CSS/JS
+  { color: '#2e87c3', pos: [2.3, 1.05, 0.1] },   // HTML/CSS/JS
   { color: '#3ee87a', pos: [-2.25, 0.95, 0.5] }, // Data Science
   { color: '#f5a623', pos: [1.85, -1.3, -0.4] }, // AI Content Creation
   { color: '#8c64ff', pos: [-1.9, -1.15, 0.15] },// No-Code Design
@@ -22,7 +22,7 @@ function CoreNode() {
   return (
     <mesh ref={ref}>
       <icosahedronGeometry args={[1, 1]} />
-      <meshStandardMaterial color="#4a9eff" wireframe emissive="#4a9eff" emissiveIntensity={0.45} />
+      <meshStandardMaterial color="#2e87c3" wireframe emissive="#2e87c3" emissiveIntensity={0.45} />
     </mesh>
   )
 }
@@ -80,7 +80,7 @@ export default function HeroScene() {
       <ambientLight intensity={0.55} />
       <directionalLight position={[3, 3, 4]} intensity={1.1} />
       <directionalLight position={[-3, -2, -3]} intensity={0.3} color="#8c64ff" />
-      <Sparkles count={70} scale={7} size={2} speed={0.22} color="#4a9eff" opacity={0.45} />
+      <Sparkles count={70} scale={7} size={2} speed={0.22} color="#2e87c3" opacity={0.45} />
       <Suspense fallback={null}>
         <Scene />
       </Suspense>

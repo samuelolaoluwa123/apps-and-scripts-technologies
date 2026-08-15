@@ -16,7 +16,7 @@ export async function POST(req) {
 
     const count = Math.min(Math.max(parseInt(numQuestions) || 20, 1), 30)
 
-    const systemPrompt = `You are an assistant that writes multiple-choice quiz questions for an online bootcamp course.
+    const systemPrompt = `You are an assistant that writes multiple-choice quiz questions for an online course.
 Given lesson content, generate exactly ${count} multiple-choice questions that test understanding of that material.
 
 Rules:

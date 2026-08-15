@@ -41,7 +41,7 @@ export default function LeaderboardPage() {
       <div style={{ padding: isMobile ? '20px 16px' : '32px 40px' }}>
         <h1 className="anim-slide-up" style={{ fontSize: isMobile ? '20px' : '24px', fontWeight: 800, color: '#1a1a2e', margin: '0 0 4px' }}>Leaderboard</h1>
         <p className="anim-slide-up" style={{ fontSize: '13.5px', color: '#8a94a6', margin: '0 0 24px' }}>
-          Top learners ranked by XP earned across the bootcamp.
+          Top learners ranked by XP earned across the platform.
         </p>
 
         {loading ? (
@@ -68,13 +68,13 @@ export default function LeaderboardPage() {
                   return (
                     <div key={row.id} className={`anim-scale-in d${rank}`} style={{ width:150, display:'flex', flexDirection:'column', alignItems:'center' }}>
                       <div style={{ fontSize: rank===1 ? '26px' : '20px', marginBottom:'6px' }}>{MEDALS[rank-1]}</div>
-                      <div className="hover-lift" style={{ width: rank===1?56:46, height: rank===1?56:46, borderRadius:'50%', background:'#1e3a5f', marginBottom:'8px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'15px', fontWeight:700, color:'#4a9eff', overflow:'hidden', border: isMe ? '2.5px solid #4a9eff' : '2.5px solid #fff', boxShadow:'0 2px 10px rgba(0,0,0,0.1)' }}>
+                      <div className="hover-lift" style={{ width: rank===1?56:46, height: rank===1?56:46, borderRadius:'50%', background:'#1e3a5f', marginBottom:'8px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'15px', fontWeight:700, color:'#2e87c3', overflow:'hidden', border: isMe ? '2.5px solid #2e87c3' : '2.5px solid #fff', boxShadow:'0 2px 10px rgba(0,0,0,0.1)' }}>
                         {row.avatar_url ? <img src={row.avatar_url} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }} /> : (row.full_name || '?').charAt(0).toUpperCase()}
                       </div>
                       <div style={{ fontSize:'12.5px', fontWeight:700, color:'#1a1a2e', textAlign:'center', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis', maxWidth:130, marginBottom:'2px' }}>
-                        {row.full_name}{isMe && <span style={{ color:'#4a9eff' }}> (You)</span>}
+                        {row.full_name}{isMe && <span style={{ color:'#2e87c3' }}> (You)</span>}
                       </div>
-                      <div style={{ fontSize:'12px', fontWeight:800, color:'#4a9eff', marginBottom:'10px' }}>{row.xp_points?.toLocaleString() || 0} XP</div>
+                      <div style={{ fontSize:'12px', fontWeight:800, color:'#2e87c3', marginBottom:'10px' }}>{row.xp_points?.toLocaleString() || 0} XP</div>
                       <div style={{ width:'100%', height, background: bg, borderRadius:'10px 10px 0 0', display:'flex', alignItems:'flex-start', justifyContent:'center', paddingTop:'10px' }}>
                         <span style={{ fontSize:'22px', fontWeight:900, color:'rgba(255,255,255,0.85)' }}>{rank}</span>
                       </div>
@@ -101,20 +101,20 @@ export default function LeaderboardPage() {
                   <div style={{ width: 32, textAlign: 'center', fontSize: i < 3 ? '20px' : '14px', fontWeight: 700, color: '#8a94a6', flexShrink: 0 }}>
                     {MEDALS[i] || `#${row.rank}`}
                   </div>
-                  <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#1e3a5f', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: 700, color: '#4a9eff', overflow: 'hidden' }}>
+                  <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#1e3a5f', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: 700, color: '#2e87c3', overflow: 'hidden' }}>
                     {row.avatar_url
                       ? <img src={row.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       : (row.full_name || '?').charAt(0).toUpperCase()}
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: '13.5px', fontWeight: isMe ? 700 : 600, color: '#1a1a2e', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {row.full_name}{isMe && <span style={{ color: '#4a9eff' }}> (You)</span>}
+                      {row.full_name}{isMe && <span style={{ color: '#2e87c3' }}> (You)</span>}
                     </div>
                     {row.streak_days > 0 && (
                       <div style={{ fontSize: '11.5px', color: '#f5a623' }}>🔥 {row.streak_days} day streak</div>
                     )}
                   </div>
-                  <div style={{ fontSize: '14.5px', fontWeight: 800, color: '#4a9eff', flexShrink: 0 }}>
+                  <div style={{ fontSize: '14.5px', fontWeight: 800, color: '#2e87c3', flexShrink: 0 }}>
                     {row.xp_points?.toLocaleString() || 0} <span style={{ fontSize: '11px', fontWeight: 600, color: '#8a94a6' }}>XP</span>
                   </div>
                 </div>

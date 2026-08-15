@@ -2,6 +2,7 @@
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { supabase } from '../../../lib/supabase'
+import Logo from '../../../components/ui/Logo'
 
 export default function TutorInvitePage() {
   return (
@@ -156,7 +157,7 @@ function TutorInviteContent() {
           <p style={{ fontSize: '13.5px', color: '#8a94a6', textAlign: 'center', lineHeight: 1.6, margin: '0 0 20px' }}>
             {invalidReason}
           </p>
-          <a href="/auth" style={{ display: 'block', textAlign: 'center', fontSize: '13.5px', color: '#4a9eff', fontWeight: 600, textDecoration: 'none' }}>
+          <a href="/auth" style={{ display: 'block', textAlign: 'center', fontSize: '13.5px', color: '#2e87c3', fontWeight: 600, textDecoration: 'none' }}>
             Go to Sign In →
           </a>
         </div>
@@ -167,8 +168,8 @@ function TutorInviteContent() {
   return (
     <div style={pageStyle}>
       <div style={cardStyle}>
-        <div style={{ width: 44, height: 44, borderRadius: '12px', background: 'linear-gradient(135deg,#0f1b2d,#4a9eff)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 800, fontSize: '18px', margin: '0 auto 18px' }}>
-          {'</>'}
+        <div style={{ width: 44, height: 44, margin: '0 auto 18px', display:'flex', alignItems:'center', justifyContent:'center' }}>
+          <Logo size={44} />
         </div>
         <h1 style={{ fontSize: '19px', fontWeight: 800, color: '#1a1a2e', textAlign: 'center', margin: '0 0 4px' }}>
           You're invited to teach
@@ -220,7 +221,7 @@ function TutorInviteContent() {
             type="submit"
             disabled={submitting}
             style={{
-              width: '100%', padding: '13px', background: submitting ? '#8fb8e8' : 'linear-gradient(135deg,#4a9eff,#2563eb)',
+              width: '100%', padding: '13px', background: submitting ? '#8fb8e8' : 'linear-gradient(135deg,#2e87c3,#1d5a82)',
               border: 'none', borderRadius: '10px', color: '#fff', fontWeight: 700, fontSize: '14px',
               cursor: submitting ? 'default' : 'pointer',
             }}

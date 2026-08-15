@@ -13,7 +13,7 @@ function StatusBadge({ quiz, attempted }) {
     return <span style={{ padding:'4px 12px', borderRadius:'20px', fontSize:'11.5px', fontWeight:700, background:'rgba(62,232,122,0.15)', color:'#3ee87a' }}>✓ Completed</span>
   }
   if (state.status === 'unscheduled') {
-    return <span style={{ padding:'4px 12px', borderRadius:'20px', fontSize:'11.5px', fontWeight:700, background:'rgba(74,158,255,0.12)', color:'#4a9eff' }}>Available anytime</span>
+    return <span style={{ padding:'4px 12px', borderRadius:'20px', fontSize:'11.5px', fontWeight:700, background:'rgba(74,158,255,0.12)', color:'#2e87c3' }}>Available anytime</span>
   }
   if (state.status === 'upcoming') {
     return <span style={{ padding:'4px 12px', borderRadius:'20px', fontSize:'11.5px', fontWeight:700, background:'rgba(245,166,35,0.15)', color:'#f5a623' }}>Opens in {formatCountdown(state.msUntilStart)}</span>
@@ -114,7 +114,7 @@ export default function QuizzesHubPage() {
           const cardInner = (
             <div className="hover-lift" style={{ background:'#fff', borderRadius:'14px', border:'1px solid rgba(0,0,0,0.07)', padding: isMobile ? '16px' : '18px 22px', display:'flex', alignItems:'center', justifyContent:'space-between', gap:'16px', flexWrap: isMobile ? 'wrap' : 'nowrap' }}>
               <div style={{ minWidth:0 }}>
-                <div style={{ fontSize:'11px', fontWeight:700, letterSpacing:'0.5px', color:'#4a9eff', textTransform:'uppercase', marginBottom:'4px' }}>
+                <div style={{ fontSize:'11px', fontWeight:700, letterSpacing:'0.5px', color:'#2e87c3', textTransform:'uppercase', marginBottom:'4px' }}>
                   {quiz.course?.title || 'Course'}{quiz.lesson?.module?.title ? ` · ${quiz.lesson.module.title}` : ''}
                 </div>
                 <div style={{ fontSize:'14.5px', fontWeight:700, color:'#1a1a2e', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>
@@ -127,7 +127,7 @@ export default function QuizzesHubPage() {
               <div style={{ display:'flex', alignItems:'center', gap:'12px', flexShrink:0 }}>
                 <StatusBadge quiz={quiz} attempted={attempted} />
                 {canTake && (
-                  <span style={{ fontSize:'12.5px', fontWeight:700, color:'#4a9eff' }}>
+                  <span style={{ fontSize:'12.5px', fontWeight:700, color:'#2e87c3' }}>
                     {attempted ? 'Retake →' : 'Start →'}
                   </span>
                 )}

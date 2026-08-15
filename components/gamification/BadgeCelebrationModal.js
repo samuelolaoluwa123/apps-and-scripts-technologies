@@ -72,7 +72,7 @@ export default function BadgeCelebrationModal({ badges, onDone }) {
         {badge.xp_reward > 0 && (
           <div className="celebration-xp" style={{
             display: 'inline-block', padding: '6px 16px', borderRadius: '20px',
-            background: 'rgba(74,158,255,0.1)', color: '#4a9eff', fontSize: '13px', fontWeight: 700, marginBottom: '22px',
+            background: 'rgba(74,158,255,0.1)', color: '#2e87c3', fontSize: '13px', fontWeight: 700, marginBottom: '22px',
           }}>
             +{badge.xp_reward} XP
           </div>
@@ -81,7 +81,7 @@ export default function BadgeCelebrationModal({ badges, onDone }) {
         {badges.length > 1 && (
           <div style={{ display: 'flex', justifyContent: 'center', gap: '6px', marginBottom: '18px' }}>
             {badges.map((_, i) => (
-              <span key={i} style={{ width: i === index ? 18 : 6, height: 6, borderRadius: 3, background: i === index ? '#4a9eff' : '#e2e6ed', transition: 'width 0.25s ease, background 0.25s ease' }} />
+              <span key={i} style={{ width: i === index ? 18 : 6, height: 6, borderRadius: 3, background: i === index ? '#2e87c3' : '#e2e6ed', transition: 'width 0.25s ease, background 0.25s ease' }} />
             ))}
           </div>
         )}
@@ -90,7 +90,7 @@ export default function BadgeCelebrationModal({ badges, onDone }) {
           onClick={handleNext}
           className="press-btn"
           style={{
-            width: '100%', padding: '13px', background: 'linear-gradient(135deg,#4a9eff,#2563eb)',
+            width: '100%', padding: '13px', background: 'linear-gradient(135deg,#2e87c3,#1d5a82)',
             border: 'none', borderRadius: '10px', color: '#fff', fontWeight: 700, fontSize: '14px', cursor: 'pointer',
           }}
         >

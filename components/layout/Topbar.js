@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { useCurrentUser } from '../../hooks/useCurrentUser'
+import Logo from '../ui/Logo'
 
 export default function Topbar({ role: roleProp, isMobile, isTablet, onHamburger, sidebarWidth }) {
   const [notifOpen, setNotifOpen] = useState(false)
@@ -22,13 +23,7 @@ export default function Topbar({ role: roleProp, isMobile, isTablet, onHamburger
 
       {isMobile && (
         <Link href={dashHref} style={{ textDecoration:'none', display:'flex', alignItems:'center', gap:'8px' }}>
-          <div style={{ width:30, height:30, borderRadius:'8px', background:'linear-gradient(135deg,#4a9eff,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
-              <path d="M8 4L3 10L8 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.95"/>
-              <path d="M12.5 3.5L7.5 16.5" stroke="white" strokeWidth="1.6" strokeLinecap="round" opacity="0.55"/>
-              <path d="M12 4L17 10L12 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.95"/>
-            </svg>
-          </div>
+          <Logo size={26} />
           <span style={{ color:'#fff', fontWeight:700, fontSize:'14px', whiteSpace:'nowrap' }}>Apps & Scripts</span>
         </Link>
       )}
@@ -49,7 +44,7 @@ export default function Topbar({ role: roleProp, isMobile, isTablet, onHamburger
             <div style={{ position:'absolute', top:'46px', right:0, background:'#fff', borderRadius:'14px', width:'290px', boxShadow:'0 8px 32px rgba(0,0,0,0.15)', border:'1px solid rgba(0,0,0,0.07)', zIndex:999, overflow:'hidden' }}>
               <div style={{ padding:'14px 18px 10px', fontWeight:700, fontSize:'13.5px', color:'#1a1a2e', borderBottom:'1px solid #f0f0f0' }}>Notifications</div>
               {[
-                { text:'New lesson added to your course', time:'2 min ago', dot:'#4a9eff' },
+                { text:'New lesson added to your course', time:'2 min ago', dot:'#2e87c3' },
                 { text:'Your quiz result is ready', time:'1 hr ago', dot:'#3ee87a' },
                 { text:'Live class starting soon', time:'3 hrs ago', dot:'#8c64ff' },
               ].map((n,i) => (
@@ -61,7 +56,7 @@ export default function Topbar({ role: roleProp, isMobile, isTablet, onHamburger
                   </div>
                 </div>
               ))}
-              <div style={{ padding:'10px 18px', textAlign:'center' }}><span style={{ fontSize:'12.5px', color:'#4a9eff', cursor:'pointer', fontWeight:600 }}>View all</span></div>
+              <div style={{ padding:'10px 18px', textAlign:'center' }}><span style={{ fontSize:'12.5px', color:'#2e87c3', cursor:'pointer', fontWeight:600 }}>View all</span></div>
             </div>
           )}
         </div>
@@ -69,7 +64,7 @@ export default function Topbar({ role: roleProp, isMobile, isTablet, onHamburger
         {/* Messages icon removed — messaging feature coming in Phase D */}
 
         <Link href={settingsHref} style={{ textDecoration:'none' }}>
-          <div title={fullName} style={{ width:36, height:36, borderRadius:'50%', background:'#1e3a5f', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'13px', fontWeight:700, color:'#4a9eff', cursor:'pointer', border:'2px solid rgba(74,158,255,0.25)', marginLeft:'2px', overflow:'hidden' }}>
+          <div title={fullName} style={{ width:36, height:36, borderRadius:'50%', background:'#1e3a5f', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'13px', fontWeight:700, color:'#2e87c3', cursor:'pointer', border:'2px solid rgba(74,158,255,0.25)', marginLeft:'2px', overflow:'hidden' }}>
             {avatarUrl ? <img src={avatarUrl} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }} /> : displayInitials}
           </div>
         </Link>

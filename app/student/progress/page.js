@@ -83,7 +83,7 @@ export default function ProgressPage() {
 
         {/* Stat cards */}
         <div style={{ display:'flex', flexWrap:'wrap', gap:'12px', marginBottom:'28px' }}>
-          <StatCard className="anim-scale-in d1" icon="⚡" label="Total XP" value={profile.xp_points ?? 0} color="#4a9eff" isMobile={isMobile} />
+          <StatCard className="anim-scale-in d1" icon="⚡" label="Total XP" value={profile.xp_points ?? 0} color="#2e87c3" isMobile={isMobile} />
           <StatCard className="anim-scale-in d2" icon="🔥" label="Day Streak" value={profile.streak_days ?? 0} color="#f5a623" isMobile={isMobile} />
           <StatCard className="anim-scale-in d3" icon="✅" label="Quizzes Passed" value={quizzesPassed} color="#3ee87a" isMobile={isMobile} />
           <StatCard className="anim-scale-in d4" icon="🎓" label="Courses Completed" value={coursesCompleted} color="#8c64ff" isMobile={isMobile} />
@@ -105,7 +105,7 @@ export default function ProgressPage() {
                     <span style={{ fontSize:'12px', color:'#8a94a6' }}>{e.progress_pct ?? 0}%</span>
                   </div>
                   <div style={{ height:8, background:'#eef1f6', borderRadius:4, overflow:'hidden' }}>
-                    <div className="progress-bar-anim" style={{ height:'100%', width:`${e.progress_pct ?? 0}%`, background: e.status === 'completed' ? '#3ee87a' : '#4a9eff', borderRadius:4, transition:'width 0.4s var(--ease-out)' }} />
+                    <div className="progress-bar-anim" style={{ height:'100%', width:`${e.progress_pct ?? 0}%`, background: e.status === 'completed' ? '#3ee87a' : '#2e87c3', borderRadius:4, transition:'width 0.4s var(--ease-out)' }} />
                   </div>
                 </div>
               ))}

@@ -31,7 +31,7 @@ export function CardHeader({ title, subtitle, action }) {
       {action && (
         <button style={{
           fontSize: '12px', fontWeight: 600,
-          color: '#4a9eff', cursor: 'pointer',
+          color: '#2e87c3', cursor: 'pointer',
           padding: '5px 12px',
           border: '1px solid rgba(74,158,255,0.2)',
           borderRadius: '8px',

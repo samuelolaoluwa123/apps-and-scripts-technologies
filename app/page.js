@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../lib/supabase'
 import PhotoFrame from '../components/landing/PhotoFrame'
+import Logo from '../components/ui/Logo'
 
 const HeroScene = dynamic(() => import('../components/landing/HeroScene'), { ssr: false })
 
@@ -13,7 +14,7 @@ const display = Space_Grotesk({ subsets: ['latin'], weight: ['500', '600', '700'
 
 /* ── Data (module scope — no JSX stored in literals, just plain data mapped in render) ── */
 const COURSES = [
-  { icon: '💻', title: 'HTML, CSS & JavaScript', tutor: 'Samuel', color: '#4a9eff', bg: 'rgba(74,158,255,0.08)',
+  { icon: '💻', title: 'HTML, CSS & JavaScript', tutor: 'Samuel', color: '#2e87c3', bg: 'rgba(74,158,255,0.08)',
     points: ['Build responsive sites from scratch', 'JavaScript fundamentals & the DOM', 'Ship real projects for your portfolio'] },
   { icon: '📊', title: 'Data Science', tutor: 'Stephen', color: '#3ee87a', bg: 'rgba(62,232,122,0.08)',
     points: ['Python for data analysis', 'Working with and visualizing real datasets', 'Intro to machine learning concepts'] },
@@ -24,7 +25,7 @@ const COURSES = [
 ]
 
 const TUTORS = [
-  { name: 'Samuel', role: 'HTML, CSS & JavaScript', color: '#4a9eff' },
+  { name: 'Samuel', role: 'HTML, CSS & JavaScript', color: '#2e87c3' },
   { name: 'Stephen', role: 'Data Science', color: '#3ee87a' },
   { name: 'Opeyemi', role: 'AI Content Creation', color: '#f5a623' },
   { name: 'Odunayo', role: 'No-Code Web Design', color: '#8c64ff' },
@@ -61,7 +62,7 @@ function Reveal({ children, delayClass = '', style }) {
   )
 }
 
-function Eyebrow({ children, color = '#4a9eff' }) {
+function Eyebrow({ children, color = '#2e87c3' }) {
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: `${color}18`, color, fontSize: '12px', fontWeight: 700, padding: '6px 16px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
       <span style={{ width: 6, height: 6, borderRadius: '50%', background: color }} />
@@ -140,7 +141,7 @@ export default function Home() {
         boxShadow: scrolled ? '0 4px 20px rgba(0,0,0,0.04)' : 'none',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <div style={{ width: 34, height: 34, borderRadius: '9px', background: 'linear-gradient(135deg,#0f1b2d,#4a9eff)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 800, fontSize: '14px' }}>{'</>'}</div>
+          <Logo size={34} />
           <span className={display.className} style={{ fontWeight: 700, fontSize: isMobile ? '14px' : '15.5px', color: '#1a1a2e' }}>Apps & Scripts</span>
         </div>
         {!isMobile && (
@@ -167,7 +168,7 @@ export default function Home() {
           padding: isMobile ? '20px 20px 60px' : '20px 48px 90px',
         }}>
           <div>
-            <Eyebrow>Free live summer bootcamp</Eyebrow>
+            <Eyebrow>Live, practical & 100% free</Eyebrow>
             <h1 className={display.className} style={{ fontSize: isMobile ? '32px' : isTablet ? '42px' : '54px', fontWeight: 700, color: '#0f1b2d', lineHeight: 1.12, letterSpacing: '-1.2px', margin: '20px 0 18px' }}>
               Code your future.<br />
               <span className="gradient-text">Taught live,</span> built for Nigeria.
@@ -177,7 +178,7 @@ export default function Home() {
             </p>
             <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginBottom: '30px' }}>
               <Link href="/auth" style={{ textDecoration: 'none' }}>
-                <button className="press-btn" style={{ padding: isMobile ? '13px 26px' : '15px 32px', background: 'linear-gradient(135deg,#4a9eff,#2563eb)', border: 'none', borderRadius: '10px', color: '#fff', fontWeight: 700, fontSize: isMobile ? '14px' : '15.5px', cursor: 'pointer', boxShadow: '0 10px 28px rgba(74,158,255,0.4)' }}>
+                <button className="press-btn" style={{ padding: isMobile ? '13px 26px' : '15px 32px', background: 'linear-gradient(135deg,#2e87c3,#1d5a82)', border: 'none', borderRadius: '10px', color: '#fff', fontWeight: 700, fontSize: isMobile ? '14px' : '15.5px', cursor: 'pointer', boxShadow: '0 10px 28px rgba(74,158,255,0.4)' }}>
                   Get Started Free →
                 </button>
               </Link>
@@ -199,7 +200,7 @@ export default function Home() {
             <div className="hover-lift" style={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.5)', boxShadow: '0 24px 60px rgba(15,27,45,0.18)', transform: 'rotate(1.2deg)' }}>
               <PhotoFrame
                 src="/images/hero-students.jpg"
-                alt="Bootcamp students learning to code together"
+                alt="Apps & Scripts students learning to code together"
                 style={{ width: '100%', height: isTablet ? 320 : 420 }}
                 fallbackIcon="🧑🏿‍💻"
                 fallbackLabel="Add /public/images/hero-students.jpg — a real photo of students in a live session"
@@ -282,7 +283,7 @@ export default function Home() {
           {STEPS.map((s, i) => (
             <Reveal key={s.n} delayClass={`d${i + 1}`}>
               <div className="hover-lift" style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.07)', borderRadius: '16px', padding: '28px 24px', height: '100%', boxSizing: 'border-box' }}>
-                <div className={display.className} style={{ fontSize: '13px', fontWeight: 700, color: '#4a9eff', marginBottom: '14px' }}>STEP {s.n}</div>
+                <div className={display.className} style={{ fontSize: '13px', fontWeight: 700, color: '#2e87c3', marginBottom: '14px' }}>STEP {s.n}</div>
                 <div style={{ fontWeight: 700, fontSize: '16px', color: '#1a1a2e', marginBottom: '8px' }}>{s.title}</div>
                 <div style={{ fontSize: '13px', color: '#8a94a6', lineHeight: 1.6 }}>{s.body}</div>
               </div>
@@ -295,7 +296,7 @@ export default function Home() {
       <div id="tutors" style={{ background: '#fff', padding: isMobile ? '60px 20px' : '90px 48px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <Reveal style={{ textAlign: 'center', marginBottom: '36px' }}>
-            <Eyebrow color="#4a9eff">Who you'll learn from</Eyebrow>
+            <Eyebrow color="#2e87c3">Who you'll learn from</Eyebrow>
             <h2 className={display.className} style={{ fontSize: isMobile ? '26px' : '34px', fontWeight: 700, color: '#1a1a2e', margin: '14px 0 0', letterSpacing: '-0.6px' }}>Meet your tutors</h2>
           </Reveal>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(4,1fr)', gap: '16px' }}>
@@ -321,7 +322,7 @@ export default function Home() {
           <h2 className={display.className} style={{ fontSize: isMobile ? '26px' : '36px', fontWeight: 700, color: '#fff', margin: '0 0 14px', letterSpacing: '-0.6px' }}>Ready to start building?</h2>
           <p style={{ fontSize: '14.5px', color: 'rgba(255,255,255,0.6)', marginBottom: '28px' }}>Join the next live cohort — it costs nothing, and you keep everything you build.</p>
           <Link href="/auth" style={{ textDecoration: 'none' }}>
-            <button className="press-btn" style={{ padding: '15px 36px', background: 'linear-gradient(135deg,#4a9eff,#2563eb)', border: 'none', borderRadius: '10px', color: '#fff', fontWeight: 700, fontSize: '15.5px', cursor: 'pointer', boxShadow: '0 10px 30px rgba(74,158,255,0.4)' }}>
+            <button className="press-btn" style={{ padding: '15px 36px', background: 'linear-gradient(135deg,#2e87c3,#1d5a82)', border: 'none', borderRadius: '10px', color: '#fff', fontWeight: 700, fontSize: '15.5px', cursor: 'pointer', boxShadow: '0 10px 30px rgba(74,158,255,0.4)' }}>
               Get Started Free →
             </button>
           </Link>
@@ -332,8 +333,8 @@ export default function Home() {
       <div style={{ background: '#0a141f', padding: isMobile ? '32px 20px' : '36px 48px' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? '16px' : 0, alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: 28, height: 28, borderRadius: '8px', background: 'linear-gradient(135deg,#0f1b2d,#4a9eff)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 800, fontSize: '12px' }}>{'</>'}</div>
-            <span style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.5)' }}>© 2026 Apps & Scripts Summer Bootcamp</span>
+            <Logo size={28} />
+            <span style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.5)' }}>© 2026 Apps & Scripts Technologies</span>
           </div>
           <div style={{ display: 'flex', gap: '20px' }}>
             <span onClick={() => scrollTo('courses')} style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.5)', cursor: 'pointer' }}>Courses</span>

@@ -206,7 +206,7 @@ export default function AIQuizGenerator({ quizzes }) {
             onClick={handleGenerate}
             disabled={generating}
             style={{
-              marginTop: 18, backgroundColor: '#4a9eff', color: '#fff', border: 'none',
+              marginTop: 18, backgroundColor: '#2e87c3', color: '#fff', border: 'none',
               borderRadius: 8, padding: '10px 22px', fontWeight: 700, fontSize: 13.5,
               cursor: generating ? 'default' : 'pointer', opacity: generating ? 0.7 : 1,
             }}
@@ -233,7 +233,7 @@ export default function AIQuizGenerator({ quizzes }) {
             <h3 style={{ fontSize: 14.5, fontWeight: 700, color: '#1a1a2e', margin: 0 }}>
               Review {draftQuestions.length} questions before publishing
             </h3>
-            <button onClick={addQuestion} style={{ background: 'rgba(74,158,255,0.1)', border: '1.5px solid #4a9eff', borderRadius: 8, color: '#4a9eff', padding: '6px 14px', fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}>
+            <button onClick={addQuestion} style={{ background: 'rgba(74,158,255,0.1)', border: '1.5px solid #2e87c3', borderRadius: 8, color: '#2e87c3', padding: '6px 14px', fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}>
               + Add Question
             </button>
           </div>

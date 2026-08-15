@@ -73,7 +73,7 @@
 .anim-pulse { animation: pulseSoft 1.4s var(--ease-in-out) infinite; }
 
 .gradient-text {
-  background: linear-gradient(100deg, #4a9eff 10%, #3ee87a 45%, #8c64ff 85%);
+  background: linear-gradient(100deg, #2e87c3 10%, #3ee87a 45%, #8c64ff 85%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

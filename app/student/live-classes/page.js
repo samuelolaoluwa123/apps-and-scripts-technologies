@@ -74,7 +74,7 @@ export default function LiveClassesPage() {
       <div key={lc.id} style={{ background: '#fff', borderRadius: '14px', border: '1px solid rgba(0,0,0,0.07)', padding: isMobile ? '16px' : '20px', marginBottom: '12px', opacity: isPast ? 0.6 : 1 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', flexWrap: isMobile ? 'wrap' : 'nowrap' }}>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#4a9eff', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: '4px' }}>
+            <div style={{ fontSize: '11px', fontWeight: 700, color: '#2e87c3', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: '4px' }}>
               {lc.course?.icon} {lc.course?.title}
             </div>
             <div style={{ fontSize: '15px', fontWeight: 700, color: '#1a1a2e', marginBottom: '4px' }}>{lc.title}</div>
@@ -87,7 +87,7 @@ export default function LiveClassesPage() {
           </div>
           {!isPast && (
             <a href={lc.join_url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', flexShrink: 0 }}>
-              <button style={{ padding: '10px 20px', background: isLive ? 'linear-gradient(135deg,#3ee87a,#1ab55c)' : 'linear-gradient(135deg,#4a9eff,#2563eb)', border: 'none', borderRadius: '10px', color: '#fff', fontWeight: 700, fontSize: '13px', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+              <button style={{ padding: '10px 20px', background: isLive ? 'linear-gradient(135deg,#3ee87a,#1ab55c)' : 'linear-gradient(135deg,#2e87c3,#1d5a82)', border: 'none', borderRadius: '10px', color: '#fff', fontWeight: 700, fontSize: '13px', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                 {isLive ? 'Join Now →' : 'Join Link →'}
               </button>
             </a>

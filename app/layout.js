@@ -5,7 +5,7 @@ import { AuthProvider } from '../hooks/useAuth'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Apps & Scripts Summer Bootcamp',
+  title: 'Apps & Scripts Technologies',
   description: 'Practical tech skills — Web Development, Data Science, AI Content Creation, and No-Code Design.',
 }
 

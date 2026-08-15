@@ -61,7 +61,7 @@ export default function NotFound() {
           fontSize: isMobile ? '96px' : '140px',
           fontWeight: 900,
           lineHeight: 1,
-          background: 'linear-gradient(135deg,#4a9eff,#8c64ff)',
+          background: 'linear-gradient(135deg,#2e87c3,#8c64ff)',
           WebkitBackgroundClip: 'text',
           WebkitTextFillColor: 'transparent',
           backgroundClip: 'text',
@@ -93,7 +93,7 @@ export default function NotFound() {
           <Link href="/student/dashboard" style={{ textDecoration: 'none' }}>
             <button style={{
               padding: '12px 24px',
-              background: 'linear-gradient(135deg,#4a9eff,#2563eb)',
+              background: 'linear-gradient(135deg,#2e87c3,#1d5a82)',
               border: 'none', borderRadius: '12px',
               color: '#fff', fontWeight: 700, fontSize: '14px',
               cursor: 'pointer',

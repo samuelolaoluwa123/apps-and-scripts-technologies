@@ -42,7 +42,7 @@ export default function AuthPage() {
   }
   const strength = pwStrength(password)
   const strengthLabel = ['', 'Too short', 'Weak', 'Good', 'Strong'][strength]
-  const strengthColor = ['', '#e84040', '#f5a623', '#4a9eff', '#3ee87a'][strength]
+  const strengthColor = ['', '#e84040', '#f5a623', '#2e87c3', '#3ee87a'][strength]
 
   function validate() {
     const errs = {}
@@ -112,18 +112,18 @@ export default function AuthPage() {
             </div>
             <h1 style={{ color: '#fff', fontSize: '32px', fontWeight: 800, lineHeight: 1.25, margin: '0 0 16px', letterSpacing: '-0.5px' }}>Learn practical tech skills this summer.</h1>
             <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '15px', lineHeight: 1.7, margin: '0 0 40px', maxWidth: 380 }}>
-              Apps & Scripts Summer Bootcamp brings expert tutors to teach web development, data science, AI content creation, and no-code design — beginner-friendly and free.
+              Apps & Scripts Technologies brings expert tutors to teach web development, data science, AI content creation, and no-code design — beginner-friendly and free.
             </p>
             <div style={{ display: 'flex', gap: '16px', marginBottom: '40px' }}>
               {[{ val: '4', label: 'Courses' }, { val: '4', label: 'Expert Tutors' }, { val: '100%', label: 'Free' }].map((s, i) => (
                 <div key={s.label} className="stat-card" style={{ background: 'rgba(255,255,255,0.07)', padding: '14px 22px', borderRadius: '12px', textAlign: 'center', animationDelay: `${i * 0.08}s` }}>
-                  <div style={{ fontSize: '24px', fontWeight: 800, color: '#4a9eff' }}>{s.val}</div>
+                  <div style={{ fontSize: '24px', fontWeight: 800, color: '#2e87c3' }}>{s.val}</div>
                   <div style={{ fontSize: '11.5px', color: 'rgba(255,255,255,0.4)', marginTop: '3px' }}>{s.label}</div>
                 </div>
               ))}
             </div>
             <div style={{ padding: '14px 18px', background: 'rgba(74,158,255,0.1)', border: '1px solid rgba(74,158,255,0.2)', borderRadius: '12px' }}>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: '#4a9eff', marginBottom: '4px' }}>Are you a tutor?</div>
+              <div style={{ fontSize: '12px', fontWeight: 700, color: '#2e87c3', marginBottom: '4px' }}>Are you a tutor?</div>
               <div style={{ fontSize: '12.5px', color: 'rgba(255,255,255,0.5)', lineHeight: 1.5 }}>Tutor accounts are created by invitation only. Contact your administrator if you haven't received your invite link.</div>
             </div>
           </div>
@@ -153,7 +153,7 @@ export default function AuthPage() {
             </div>
 
             <div key={mode} className="mode-fade">
-              <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#1a1a2e', margin: '0 0 6px' }}>{mode === 'signin' ? 'Welcome back' : 'Join the bootcamp'}</h2>
+              <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#1a1a2e', margin: '0 0 6px' }}>{mode === 'signin' ? 'Welcome back' : 'Create your account'}</h2>
               <p style={{ fontSize: '13px', color: '#8a94a6', margin: '0 0 20px' }}>{mode === 'signin' ? 'Sign in to continue learning' : 'Create your free student account'}</p>
             </div>
 
@@ -193,7 +193,7 @@ export default function AuthPage() {
               <button type="submit" disabled={loading} className="btn-primary" style={{
                 width: '100%', padding: '13px', border: 'none', borderRadius: '10px', color: '#fff',
                 fontWeight: 700, fontSize: '14.5px', marginBottom: '14px', transition: 'transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease',
-                background: loading ? '#b0b8c8' : 'linear-gradient(135deg,#4a9eff,#2563eb)',
+                background: loading ? '#b0b8c8' : 'linear-gradient(135deg,#2e87c3,#1d5a82)',
                 cursor: loading ? 'not-allowed' : 'pointer',
                 boxShadow: loading ? 'none' : '0 4px 16px rgba(74,158,255,0.35)',
               }}>{loading ? 'Please wait...' : mode === 'signin' ? 'Sign In' : 'Create Account'}</button>
@@ -216,7 +216,7 @@ export default function AuthPage() {
           <p style={{ textAlign: 'center', fontSize: '12.5px', color: '#8a94a6', marginTop: '20px' }}>
             {mode === 'signin' ? "Don't have an account? " : 'Already have an account? '}
             <span className="switch-link" onClick={() => { setMode(mode === 'signin' ? 'register' : 'signin'); setErrors({}); setMessage('') }}
-              style={{ color: '#4a9eff', fontWeight: 600, cursor: 'pointer' }}>
+              style={{ color: '#2e87c3', fontWeight: 600, cursor: 'pointer' }}>
               {mode === 'signin' ? 'Create one' : 'Sign in'}
             </span>
           </p>
@@ -264,7 +264,7 @@ export default function AuthPage() {
           border-color: #c5cbd6 !important;
         }
         .focus-input:focus {
-          border-color: #4a9eff !important;
+          border-color: #2e87c3 !important;
           background: #fff !important;
           box-shadow: 0 0 0 3px rgba(74,158,255,0.12);
         }
@@ -288,7 +288,7 @@ export default function AuthPage() {
           position: relative;
         }
         .switch-link:hover {
-          color: #2563eb !important;
+          color: #1d5a82 !important;
         }
 
         @media (prefers-reduced-motion: reduce) {

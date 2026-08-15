@@ -50,7 +50,7 @@ function EnrolCard({ course, hasCertificate, enrolled, enrolling, onEnrol, wishl
             </button>
           </Link>
         ) : (
-          <button onClick={onEnrol} disabled={enrolling} style={{ width:'100%', padding:'13px', background: enrolling?'#b0b8c8':'linear-gradient(135deg,#4a9eff,#2563eb)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'15px', cursor: enrolling?'not-allowed':'pointer', marginBottom:'10px', boxShadow: enrolling?'none':'0 4px 16px rgba(74,158,255,0.35)' }}>
+          <button onClick={onEnrol} disabled={enrolling} style={{ width:'100%', padding:'13px', background: enrolling?'#b0b8c8':'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'15px', cursor: enrolling?'not-allowed':'pointer', marginBottom:'10px', boxShadow: enrolling?'none':'0 4px 16px rgba(74,158,255,0.35)' }}>
             {enrolling ? 'Enrolling...' : 'Enrol for Free'}
           </button>
         )}
@@ -151,7 +151,7 @@ export default function CourseDetailPage() {
           <div style={{ display:'grid', gridTemplateColumns: isNarrow?'1fr':'1fr 340px', gap: isMobile?'20px':'40px', alignItems:'start' }}>
             <div>
               <div style={{ display:'flex', gap:'8px', marginBottom:'12px', flexWrap:'wrap' }}>
-                <span style={{ background:'rgba(74,158,255,0.2)', color:'#4a9eff', fontSize:'11px', fontWeight:700, padding:'3px 10px', borderRadius:'20px', textTransform:'uppercase' }}>{course.category}</span>
+                <span style={{ background:'rgba(74,158,255,0.2)', color:'#2e87c3', fontSize:'11px', fontWeight:700, padding:'3px 10px', borderRadius:'20px', textTransform:'uppercase' }}>{course.category}</span>
                 <span style={{ background:'rgba(62,232,122,0.15)', color:'#3ee87a', fontSize:'11px', fontWeight:700, padding:'3px 10px', borderRadius:'20px' }}>FREE</span>
               </div>
 
@@ -179,9 +179,9 @@ export default function CourseDetailPage() {
               </div>
 
               <div style={{ display:'flex', alignItems:'center', gap:'10px' }}>
-                <div style={{ width:32, height:32, borderRadius:'50%', background:'linear-gradient(135deg,#4a9eff,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700, color:'#fff', flexShrink:0 }}>{tutor?.initials}</div>
+                <div style={{ width:32, height:32, borderRadius:'50%', background:'linear-gradient(135deg,#2e87c3,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700, color:'#fff', flexShrink:0 }}>{tutor?.initials}</div>
                 <span style={{ color:'rgba(255,255,255,0.6)', fontSize:'13px' }}>
-                  Created by <span style={{ color:'#4a9eff', fontWeight:600 }}>{tutor?.name}</span>
+                  Created by <span style={{ color:'#2e87c3', fontWeight:600 }}>{tutor?.name}</span>
                 </span>
               </div>
             </div>
@@ -205,7 +205,7 @@ export default function CourseDetailPage() {
             {/* Tabs */}
             <div style={{ display:'flex', borderBottom:'2px solid #e2e6ed', marginBottom:'28px', overflowX:'auto' }}>
               {TABS.map(tab => (
-                <button key={tab} onClick={() => setActiveTab(tab)} style={{ background:'none', border:'none', cursor:'pointer', padding:'12px 20px', fontSize:'14px', fontWeight: activeTab===tab?700:500, color: activeTab===tab?'#4a9eff':'#8a94a6', borderBottom: activeTab===tab?'2px solid #4a9eff':'2px solid transparent', marginBottom:'-2px', textTransform:'capitalize', whiteSpace:'nowrap' }}>{tab}</button>
+                <button key={tab} onClick={() => setActiveTab(tab)} style={{ background:'none', border:'none', cursor:'pointer', padding:'12px 20px', fontSize:'14px', fontWeight: activeTab===tab?700:500, color: activeTab===tab?'#2e87c3':'#8a94a6', borderBottom: activeTab===tab?'2px solid #2e87c3':'2px solid transparent', marginBottom:'-2px', textTransform:'capitalize', whiteSpace:'nowrap' }}>{tab}</button>
               ))}
             </div>
 
@@ -239,7 +239,7 @@ export default function CourseDetailPage() {
                       { label:course.features.projectType||'Project', val: course.features.projects?'Included':'Not included', on:course.features.projects },
                     ].map(f => (
                       <div key={f.label} style={{ background: f.on?'rgba(74,158,255,0.06)':'#f7f7f9', border:`1px solid ${f.on?'rgba(74,158,255,0.2)':'rgba(0,0,0,0.06)'}`, borderRadius:'10px', padding:'12px' }}>
-                        <div style={{ fontSize:'12px', fontWeight:700, color: f.on?'#4a9eff':'#8a94a6', marginBottom:'4px' }}>{f.label}</div>
+                        <div style={{ fontSize:'12px', fontWeight:700, color: f.on?'#2e87c3':'#8a94a6', marginBottom:'4px' }}>{f.label}</div>
                         <div style={{ fontSize:'12.5px', color:'#1a1a2e' }}>{f.val}</div>
                       </div>
                     ))}
@@ -263,7 +263,7 @@ export default function CourseDetailPage() {
                       </button>
                       {openGroups[gi] && group.modules.map((mod, mi) => (
                         <div key={mi} style={{ display:'flex', alignItems:'center', gap:'12px', padding:'12px 18px', background:'#fff', border:'1px solid rgba(0,0,0,0.07)', borderRadius:'10px', marginBottom:'6px' }}>
-                          <span style={{ width:24, height:24, borderRadius:'50%', flexShrink:0, background:'rgba(74,158,255,0.1)', color:'#4a9eff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', fontWeight:700 }}>{mi+1}</span>
+                          <span style={{ width:24, height:24, borderRadius:'50%', flexShrink:0, background:'rgba(74,158,255,0.1)', color:'#2e87c3', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', fontWeight:700 }}>{mi+1}</span>
                           <span style={{ flex:1, fontSize:'13.5px', color:'#1a1a2e' }}>{mod.title}</span>
                           <span style={{ fontSize:'12px', color:'#8a94a6', whiteSpace:'nowrap' }}>{mod.lessonsCount} lessons</span>
                         </div>
@@ -273,7 +273,7 @@ export default function CourseDetailPage() {
                 ) : (
                   course.modules.map((mod, mi) => (
                     <div key={mi} style={{ display:'flex', alignItems:'center', gap:'12px', padding:'14px 18px', background:'#fff', border:'1px solid rgba(0,0,0,0.07)', borderRadius:'10px', marginBottom:'8px' }}>
-                      <span style={{ width:26, height:26, borderRadius:'50%', flexShrink:0, background:'rgba(74,158,255,0.1)', color:'#4a9eff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700 }}>{mi+1}</span>
+                      <span style={{ width:26, height:26, borderRadius:'50%', flexShrink:0, background:'rgba(74,158,255,0.1)', color:'#2e87c3', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700 }}>{mi+1}</span>
                       <span style={{ flex:1, fontSize:'14px', color:'#1a1a2e', fontWeight:500 }}>{mod.title}</span>
                       <span style={{ fontSize:'12px', color:'#8a94a6', whiteSpace:'nowrap' }}>{mod.lessonsCount} lessons</span>
                     </div>
@@ -287,10 +287,10 @@ export default function CourseDetailPage() {
               <div className="anim-fade-in">
                 <div style={{ background:'#fff', border:'1px solid rgba(0,0,0,0.07)', borderRadius:'14px', padding:'28px' }}>
                   <div style={{ display:'flex', gap:'16px', alignItems:'flex-start', marginBottom:'20px' }}>
-                    <div style={{ width:64, height:64, borderRadius:'50%', flexShrink:0, background:'linear-gradient(135deg,#4a9eff,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'22px', fontWeight:700, color:'#fff' }}>{tutor?.initials}</div>
+                    <div style={{ width:64, height:64, borderRadius:'50%', flexShrink:0, background:'linear-gradient(135deg,#2e87c3,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'22px', fontWeight:700, color:'#fff' }}>{tutor?.initials}</div>
                     <div>
                       <h3 style={{ margin:'0 0 4px', fontSize:'18px', fontWeight:700, color:'#1a1a2e' }}>{tutor?.name}</h3>
-                      <p style={{ margin:'0', fontSize:'13px', color:'#4a9eff', fontWeight:600 }}>{tutor?.role}</p>
+                      <p style={{ margin:'0', fontSize:'13px', color:'#2e87c3', fontWeight:600 }}>{tutor?.role}</p>
                     </div>
                   </div>
                   <p style={{ fontSize:'14px', color:'#444', lineHeight:1.75, margin:0 }}>{tutor?.bio}</p>

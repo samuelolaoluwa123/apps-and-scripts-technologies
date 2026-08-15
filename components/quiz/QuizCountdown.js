@@ -81,7 +81,7 @@ export default function QuizCountdown({ quiz, onStart }) {
           onClick={onStart}
           className="press-btn"
           style={{
-            backgroundColor: '#4a9eff',
+            backgroundColor: '#2e87c3',
             color: '#ffffff',
             border: 'none',
             borderRadius: 8,

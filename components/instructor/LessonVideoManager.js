@@ -146,7 +146,7 @@ export default function LessonVideoManager({ lessons, onUpdated }) {
                   onClick={() => handleSave(lesson.id)}
                   disabled={savingId === lesson.id}
                   style={{
-                    backgroundColor: '#4a9eff',
+                    backgroundColor: '#2e87c3',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: 8,

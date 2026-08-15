@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useCurrentUser } from '../../hooks/useCurrentUser'
 import { supabase } from '../../lib/supabase'
+import Logo from '../ui/Logo'
 
 function DashIcon() {
   return (<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor"/></svg>)
@@ -107,13 +108,7 @@ export default function Sidebar({ role: roleProp, isMobile, isTablet, mobileOpen
 
       <div style={{ height:64, flexShrink:0, display:'flex', alignItems:'center', padding: isTablet ? '0' : '0 12px 0 16px', justifyContent: isTablet ? 'center' : 'space-between', borderBottom:'1px solid rgba(255,255,255,0.07)' }}>
         <Link href={dashHref} style={{ textDecoration:'none', display:'flex', alignItems:'center', gap:'10px', minWidth:0 }}>
-          <div style={{ width:34, height:34, borderRadius:'10px', flexShrink:0, background:'linear-gradient(135deg,#4a9eff,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center' }}>
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-              <path d="M8 4L3 10L8 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.95"/>
-              <path d="M12.5 3.5L7.5 16.5" stroke="white" strokeWidth="1.6" strokeLinecap="round" opacity="0.55"/>
-              <path d="M12 4L17 10L12 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.95"/>
-            </svg>
-          </div>
+          <Logo size={30} />
           {showLabels && <span style={{ color:'#fff', fontWeight:700, fontSize:'14.5px', letterSpacing:'-0.2px', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>Apps & Scripts</span>}
         </Link>
         {isMobile && (
@@ -128,8 +123,8 @@ export default function Sidebar({ role: roleProp, isMobile, isTablet, mobileOpen
             {section.items.map((item) => {
               const active = pathname === item.href
               return (
-                <Link key={item.label} href={item.href} onClick={isMobile ? onClose : undefined} className={`nav-item${active ? ' active' : ''}`} style={{ display:'flex', alignItems:'center', gap:'10px', padding: isTablet ? '11px 0' : '10px 20px', justifyContent: isTablet ? 'center' : 'flex-start', background: active ? 'rgba(74,158,255,0.13)' : 'transparent', borderLeft: active && !isTablet ? '3px solid #4a9eff' : '3px solid transparent', textDecoration:'none', position:'relative', transition:'background 0.18s ease, border-color 0.18s ease' }} title={isTablet ? item.label : undefined}>
-                  <span style={{ color: active ? '#4a9eff' : 'rgba(255,255,255,0.5)', display:'flex', alignItems:'center', flexShrink:0, transition:'color 0.18s ease' }}><NavIcon name={item.icon} /></span>
+                <Link key={item.label} href={item.href} onClick={isMobile ? onClose : undefined} className={`nav-item${active ? ' active' : ''}`} style={{ display:'flex', alignItems:'center', gap:'10px', padding: isTablet ? '11px 0' : '10px 20px', justifyContent: isTablet ? 'center' : 'flex-start', background: active ? 'rgba(74,158,255,0.13)' : 'transparent', borderLeft: active && !isTablet ? '3px solid #2e87c3' : '3px solid transparent', textDecoration:'none', position:'relative', transition:'background 0.18s ease, border-color 0.18s ease' }} title={isTablet ? item.label : undefined}>
+                  <span style={{ color: active ? '#2e87c3' : 'rgba(255,255,255,0.5)', display:'flex', alignItems:'center', flexShrink:0, transition:'color 0.18s ease' }}><NavIcon name={item.icon} /></span>
                   {showLabels && <span style={{ fontSize:'13.5px', fontWeight: active ? 600 : 400, color: active ? '#fff' : 'rgba(255,255,255,0.65)', whiteSpace:'nowrap', flex:1, transition:'color 0.18s ease' }}>{item.label}</span>}
                   {item.dot && showLabels && <span style={{ width:7, height:7, borderRadius:'50%', background:'#e84040', flexShrink:0 }} />}
                   {item.dot && isTablet && <span style={{ position:'absolute', top:8, right:10, width:7, height:7, borderRadius:'50%', background:'#e84040' }} />}
@@ -164,7 +159,7 @@ export default function Sidebar({ role: roleProp, isMobile, isTablet, mobileOpen
 
         {showLabels && (
           <div style={{ display:'flex', alignItems:'center', gap:'10px', padding:'8px', background:'rgba(255,255,255,0.05)', borderRadius:'10px' }}>
-            <div style={{ width:34, height:34, borderRadius:'50%', background:'#1e3a5f', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700, color:'#4a9eff', overflow:'hidden' }}>
+            <div style={{ width:34, height:34, borderRadius:'50%', background:'#1e3a5f', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700, color:'#2e87c3', overflow:'hidden' }}>
               {avatarUrl ? <img src={avatarUrl} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }} /> : displayInitials}
             </div>
             <div style={{ overflow:'hidden' }}>
@@ -175,7 +170,7 @@ export default function Sidebar({ role: roleProp, isMobile, isTablet, mobileOpen
         )}
         {isTablet && (
           <div style={{ display:'flex', justifyContent:'center' }}>
-            <div style={{ width:34, height:34, borderRadius:'50%', background:'#1e3a5f', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700, color:'#4a9eff', overflow:'hidden' }}>
+            <div style={{ width:34, height:34, borderRadius:'50%', background:'#1e3a5f', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700, color:'#2e87c3', overflow:'hidden' }}>
               {avatarUrl ? <img src={avatarUrl} alt="" style={{ width:'100%', height:'100%', objectFit:'cover' }} /> : displayInitials}
             </div>
           </div>

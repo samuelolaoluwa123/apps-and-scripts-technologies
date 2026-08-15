@@ -133,7 +133,7 @@ export default function LiveClassManager({ courseId, courseTitle, userId }) {
         {!showForm && (
           <button
             onClick={() => setShowForm(true)}
-            style={{ background: '#4a9eff', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 16px', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}
+            style={{ background: '#2e87c3', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 16px', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}
           >
             + Schedule Class
           </button>
@@ -175,7 +175,7 @@ export default function LiveClassManager({ courseId, courseTitle, userId }) {
           )}
 
           <div style={{ display: 'flex', gap: 10 }}>
-            <button onClick={handleSave} disabled={saving} style={{ background: 'linear-gradient(135deg,#4a9eff,#2563eb)', color: '#fff', border: 'none', borderRadius: 8, padding: '9px 20px', fontSize: 13, fontWeight: 700, cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1 }}>
+            <button onClick={handleSave} disabled={saving} style={{ background: 'linear-gradient(135deg,#2e87c3,#1d5a82)', color: '#fff', border: 'none', borderRadius: 8, padding: '9px 20px', fontSize: 13, fontWeight: 700, cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1 }}>
               {saving ? 'Saving...' : editingId ? 'Update Class' : 'Schedule Class'}
             </button>
             <button onClick={resetForm} style={{ background: 'none', border: '1.5px solid #e2e6ed', borderRadius: 8, padding: '9px 20px', fontSize: 13, fontWeight: 600, color: '#8a94a6', cursor: 'pointer' }}>
@@ -202,7 +202,7 @@ export default function LiveClassManager({ courseId, courseTitle, userId }) {
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
-                  <button onClick={() => startEdit(lc)} style={{ background: 'rgba(74,158,255,0.1)', border: 'none', borderRadius: 6, padding: '5px 10px', fontSize: 11.5, fontWeight: 600, color: '#4a9eff', cursor: 'pointer' }}>Edit</button>
+                  <button onClick={() => startEdit(lc)} style={{ background: 'rgba(74,158,255,0.1)', border: 'none', borderRadius: 6, padding: '5px 10px', fontSize: 11.5, fontWeight: 600, color: '#2e87c3', cursor: 'pointer' }}>Edit</button>
                   <button onClick={() => handleDelete(lc.id)} style={{ background: 'rgba(232,64,64,0.08)', border: 'none', borderRadius: 6, padding: '5px 10px', fontSize: 11.5, fontWeight: 600, color: '#e84040', cursor: 'pointer' }}>Delete</button>
                 </div>
               </div>

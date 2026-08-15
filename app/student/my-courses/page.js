@@ -64,7 +64,7 @@ export default function MyCoursesPage() {
               You have not enrolled in any courses yet. Browse our catalogue and start learning today.
             </p>
             <Link href="/courses" style={{ textDecoration:'none' }}>
-              <button style={{ padding:'11px 28px', background:'linear-gradient(135deg,#4a9eff,#2563eb)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'14px', cursor:'pointer', boxShadow:'0 4px 14px rgba(74,158,255,0.3)' }}>
+              <button style={{ padding:'11px 28px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'14px', cursor:'pointer', boxShadow:'0 4px 14px rgba(74,158,255,0.3)' }}>
                 Browse Courses
               </button>
             </Link>
@@ -78,7 +78,7 @@ export default function MyCoursesPage() {
               const lessonCount = getLessonCount(course)
               const pct         = enr.progress_pct || 0
               const isComplete  = enr.status === 'completed'
-              const gradient    = course.gradient || enr.course?.gradient || 'linear-gradient(135deg,#4a9eff,#1e3a5f)'
+              const gradient    = course.gradient || enr.course?.gradient || 'linear-gradient(135deg,#2e87c3,#1e3a5f)'
               const icon        = course.icon || enr.course?.icon || '📚'
               const title       = course.title || enr.course?.title || 'Course'
 
@@ -107,10 +107,10 @@ export default function MyCoursesPage() {
                     <div style={{ marginBottom:'6px' }}>
                       <div style={{ display:'flex', justifyContent:'space-between', marginBottom:'5px' }}>
                         <span style={{ fontSize:'12px', color:'#8a94a6' }}>Progress</span>
-                        <span style={{ fontSize:'12px', fontWeight:700, color: isComplete ? '#3ee87a' : '#4a9eff' }}>{pct}%</span>
+                        <span style={{ fontSize:'12px', fontWeight:700, color: isComplete ? '#3ee87a' : '#2e87c3' }}>{pct}%</span>
                       </div>
                       <div style={{ height:6, background:'#eef1f6', borderRadius:3, overflow:'hidden' }}>
-                        <div className="progress-bar-anim" style={{ height:'100%', width:`${pct}%`, background: isComplete ? '#3ee87a' : '#4a9eff', borderRadius:3 }} />
+                        <div className="progress-bar-anim" style={{ height:'100%', width:`${pct}%`, background: isComplete ? '#3ee87a' : '#2e87c3', borderRadius:3 }} />
                       </div>
                     </div>
 
@@ -126,7 +126,7 @@ export default function MyCoursesPage() {
                         </button>
                       </Link>
                       <Link href={`/student/course/${enr.course_id}`} style={{ textDecoration:'none', flex:1 }}>
-                        <button style={{ width:'100%', padding:'8px', background: isComplete ? 'rgba(62,232,122,0.12)' : 'linear-gradient(135deg,#4a9eff,#2563eb)', border:'none', borderRadius:'8px', fontSize:'12.5px', fontWeight:700, color: isComplete ? '#3ee87a' : '#fff', cursor:'pointer' }}>
+                        <button style={{ width:'100%', padding:'8px', background: isComplete ? 'rgba(62,232,122,0.12)' : 'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'8px', fontSize:'12.5px', fontWeight:700, color: isComplete ? '#3ee87a' : '#fff', cursor:'pointer' }}>
                           {isComplete ? '✓ Review' : pct > 0 ? '▶ Continue' : '▶ Start'}
                         </button>
                       </Link>

@@ -50,7 +50,7 @@ export default function CertificatePage() {
 
   function handleCopy() {
     if (!cert) return
-    navigator.clipboard.writeText(`https://appsandscripts.bootcamp/verify/${cert.credential_id}`)
+    navigator.clipboard.writeText(`https://appsandscripts.tech/verify/${cert.credential_id}`)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -78,14 +78,14 @@ export default function CertificatePage() {
             Complete a course that offers certificates to earn your first one. Keep learning!
           </p>
           <Link href="/courses" style={{ textDecoration:'none' }}>
-            <button style={{ padding:'11px 28px', background:'linear-gradient(135deg,#4a9eff,#2563eb)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'14px', cursor:'pointer' }}>Browse Courses</button>
+            <button style={{ padding:'11px 28px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'14px', cursor:'pointer' }}>Browse Courses</button>
           </Link>
         </div>
       </DashboardShell>
     )
   }
 
-  const gradeColor = cert.grade === 'Distinction' ? '#8c64ff' : cert.grade === 'Merit' ? '#4a9eff' : '#3ee87a'
+  const gradeColor = cert.grade === 'Distinction' ? '#8c64ff' : cert.grade === 'Merit' ? '#2e87c3' : '#3ee87a'
   const issueDate  = new Date(cert.issued_at).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })
 
   return (
@@ -100,7 +100,7 @@ export default function CertificatePage() {
 
         {/* Certificate */}
         <div style={{ background:'#fff', border:'1px solid rgba(0,0,0,0.07)', borderRadius:'20px', overflow:'hidden', boxShadow:'0 16px 48px rgba(0,0,0,0.1)', marginBottom:'28px', position:'relative' }}>
-          <div style={{ height:'8px', background:'linear-gradient(90deg,#4a9eff,#8c64ff,#3ee87a)' }} />
+          <div style={{ height:'8px', background:'linear-gradient(90deg,#2e87c3,#8c64ff,#3ee87a)' }} />
           <div style={{ paddingTop: isMobile ? '32px' : '52px', paddingBottom: isMobile ? '36px' : '56px', paddingLeft: isMobile ? '24px' : '64px', paddingRight: isMobile ? '24px' : '64px', position:'relative', overflow:'hidden' }}>
             {/* Watermark */}
             <div style={{ position:'absolute', top:'50%', left:'50%', transform:'translate(-50%,-50%)', fontSize: isMobile ? '80px' : '140px', fontWeight:900, color:'rgba(74,158,255,0.04)', userSelect:'none', whiteSpace:'nowrap', letterSpacing:'-4px' }}>A&amp;S</div>
@@ -112,15 +112,15 @@ export default function CertificatePage() {
 
             <div style={{ position:'relative', textAlign:'center' }}>
               {/* Logo */}
-              <div style={{ width:56, height:56, borderRadius:'16px', background:'linear-gradient(135deg,#4a9eff,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 10px' }}>
+              <div style={{ width:56, height:56, borderRadius:'16px', background:'linear-gradient(135deg,#2e87c3,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 10px' }}>
                 <svg width="28" height="28" viewBox="0 0 20 20" fill="none">
                   <path d="M8 4L3 10L8 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.95"/>
                   <path d="M12.5 3.5L7.5 16.5" stroke="white" strokeWidth="1.6" strokeLinecap="round" opacity="0.55"/>
                   <path d="M12 4L17 10L12 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.95"/>
                 </svg>
               </div>
-              <div style={{ fontWeight:800, fontSize:'18px', color:'#0f1b2d', letterSpacing:'-0.3px' }}>Apps & Scripts Summer Bootcamp</div>
-              <div style={{ fontSize:'11px', color:'#8a94a6', marginTop:'3px', letterSpacing:'1px', textTransform:'uppercase' }}>Practical Tech Skills Bootcamp</div>
+              <div style={{ fontWeight:800, fontSize:'18px', color:'#0f1b2d', letterSpacing:'-0.3px' }}>Apps & Scripts Technologies</div>
+              <div style={{ fontSize:'11px', color:'#8a94a6', marginTop:'3px', letterSpacing:'1px', textTransform:'uppercase' }}>Practical Tech Skills Platform</div>
 
               <div style={{ marginTop: isMobile ? '24px' : '36px', marginBottom: isMobile ? '24px' : '36px' }}>
                 <div style={{ fontSize:'11px', letterSpacing:'3px', textTransform:'uppercase', color:'#8a94a6', fontWeight:700, marginBottom:'10px' }}>This certifies that</div>
@@ -154,12 +154,12 @@ export default function CertificatePage() {
               </div>
             </div>
           </div>
-          <div style={{ height:'4px', background:'linear-gradient(90deg,#3ee87a,#4a9eff,#8c64ff)' }} />
+          <div style={{ height:'4px', background:'linear-gradient(90deg,#3ee87a,#2e87c3,#8c64ff)' }} />
         </div>
 
         {/* Action buttons */}
         <div style={{ display:'flex', gap:'12px', flexWrap:'wrap', marginBottom:'32px' }}>
-          <button onClick={() => window.print()} style={{ paddingTop:'11px', paddingBottom:'11px', paddingLeft:'24px', paddingRight:'24px', background:'linear-gradient(135deg,#4a9eff,#2563eb)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'14px', cursor:'pointer', boxShadow:'0 4px 14px rgba(74,158,255,0.35)' }}>
+          <button onClick={() => window.print()} style={{ paddingTop:'11px', paddingBottom:'11px', paddingLeft:'24px', paddingRight:'24px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'14px', cursor:'pointer', boxShadow:'0 4px 14px rgba(74,158,255,0.35)' }}>
             ⬇ Download PDF
           </button>
           <button onClick={handleCopy} style={{ paddingTop:'11px', paddingBottom:'11px', paddingLeft:'24px', paddingRight:'24px', background: copied ? 'rgba(62,232,122,0.13)' : '#fff', border:`1.5px solid ${copied ? '#3ee87a' : '#e2e6ed'}`, borderRadius:'10px', color: copied ? '#3ee87a' : '#1a1a2e', fontWeight:600, fontSize:'14px', cursor:'pointer' }}>

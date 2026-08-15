@@ -326,7 +326,7 @@ function QuizPageContent() {
               <h2 style={{ fontSize:'15px', fontWeight:700, color:'#1a1a2e', margin:'0 0 16px' }}>📋 Before you start</h2>
               {QUIZ_META.rules.map((rule, i) => (
                 <div key={i} className={`anim-fade-in d${Math.min(i+1,6)}`} style={{ display:'flex', gap:'12px', alignItems:'flex-start', marginBottom: i < QUIZ_META.rules.length-1 ? '12px' : '0' }}>
-                  <div style={{ width:22, height:22, borderRadius:'50%', flexShrink:0, background:'rgba(74,158,255,0.1)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', fontWeight:700, color:'#4a9eff' }}>{i+1}</div>
+                  <div style={{ width:22, height:22, borderRadius:'50%', flexShrink:0, background:'rgba(74,158,255,0.1)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', fontWeight:700, color:'#2e87c3' }}>{i+1}</div>
                   <span style={{ fontSize:'13.5px', color:'#444', lineHeight:1.5, paddingTop:'2px' }}>{rule}</span>
                 </div>
               ))}
@@ -350,7 +350,7 @@ function QuizPageContent() {
                 onClick={handleStart}
                 disabled={starting || quizLoading}
                 className="press-btn"
-                style={{ width:'100%', padding:'15px', background: starting ? '#8fb8e8' : 'linear-gradient(135deg,#4a9eff,#2563eb)', border:'none', borderRadius:'12px', color:'#fff', fontWeight:700, fontSize:'16px', cursor: starting ? 'default' : 'pointer', boxShadow:'0 6px 20px rgba(74,158,255,0.4)' }}
+                style={{ width:'100%', padding:'15px', background: starting ? '#8fb8e8' : 'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'12px', color:'#fff', fontWeight:700, fontSize:'16px', cursor: starting ? 'default' : 'pointer', boxShadow:'0 6px 20px rgba(74,158,255,0.4)' }}
               >
                 {starting ? 'Loading questions...' : 'Start Quiz →'}
               </button>
@@ -373,27 +373,27 @@ function QuizPageContent() {
       <div style={{ minHeight:'100vh', background:'#eef1f6', fontFamily:'Inter,sans-serif' }}>
         <QuizTopbar isMobile={isMobile} showTimer secondsLeft={secondsLeft} timerRed={timerRed} />
         <div style={{ position:'fixed', top:60, left:0, right:0, height:3, background:'#e2e6ed', zIndex:99 }}>
-          <div style={{ height:'100%', background:'#4a9eff', width:`${((current+1)/questions.length)*100}%`, transition:'width 0.35s var(--ease-out)' }} />
+          <div style={{ height:'100%', background:'#2e87c3', width:`${((current+1)/questions.length)*100}%`, transition:'width 0.35s var(--ease-out)' }} />
         </div>
         <div style={{ paddingTop: isMobile ? '80px' : '90px', paddingBottom:'120px', paddingLeft: isMobile ? '16px' : '24px', paddingRight: isMobile ? '16px' : '24px', display:'flex', justifyContent:'center' }}>
           <div style={{ width:'100%', maxWidth:680 }}>
             {/* Dots */}
             <div style={{ display:'flex', gap:'8px', flexWrap:'wrap', justifyContent:'center', marginBottom:'24px' }}>
               {questions.map((_, i) => (
-                <button key={i} onClick={() => setCurrent(i)} className="press-btn" style={{ width:36, height:36, borderRadius:'50%', cursor:'pointer', fontSize:'13px', fontWeight:700, background: i===current ? '#4a9eff' : answers[i]!==undefined ? 'rgba(74,158,255,0.2)' : '#fff', color: i===current ? '#fff' : answers[i]!==undefined ? '#4a9eff' : '#8a94a6', border: i===current ? 'none' : '1.5px solid #e2e6ed', transition:'background 0.2s ease, color 0.2s ease' }}>{i+1}</button>
+                <button key={i} onClick={() => setCurrent(i)} className="press-btn" style={{ width:36, height:36, borderRadius:'50%', cursor:'pointer', fontSize:'13px', fontWeight:700, background: i===current ? '#2e87c3' : answers[i]!==undefined ? 'rgba(74,158,255,0.2)' : '#fff', color: i===current ? '#fff' : answers[i]!==undefined ? '#2e87c3' : '#8a94a6', border: i===current ? 'none' : '1.5px solid #e2e6ed', transition:'background 0.2s ease, color 0.2s ease' }}>{i+1}</button>
               ))}
             </div>
 
             {/* Question */}
             <div key={current} className="anim-fade-in" style={{ background:'#fff', borderRadius:'16px', border:'1px solid rgba(0,0,0,0.07)', padding: isMobile ? '20px' : '32px', marginBottom:'16px' }}>
-              <div style={{ fontSize:'11px', fontWeight:700, letterSpacing:'1px', color:'#4a9eff', textTransform:'uppercase', marginBottom:'12px' }}>Question {current+1} of {questions.length}</div>
+              <div style={{ fontSize:'11px', fontWeight:700, letterSpacing:'1px', color:'#2e87c3', textTransform:'uppercase', marginBottom:'12px' }}>Question {current+1} of {questions.length}</div>
               <p style={{ fontSize: isMobile ? '15px' : '17px', fontWeight:600, color:'#1a1a2e', lineHeight:1.5, margin:'0 0 24px' }}>{q.q}</p>
               <div style={{ display:'flex', flexDirection:'column', gap:'10px' }}>
                 {q.options.map((opt, oi) => {
                   const selected = selectedAnswer === oi
                   return (
-                    <button key={oi} onClick={() => handleAnswer(oi)} className="press-btn option-btn" style={{ width:'100%', padding:'14px 18px', background: selected ? 'rgba(74,158,255,0.08)' : '#fafbfc', border:`2px solid ${selected ? '#4a9eff' : '#e2e6ed'}`, borderRadius:'12px', cursor:'pointer', display:'flex', alignItems:'center', gap:'12px', textAlign:'left', transition:'background 0.2s ease, border-color 0.2s ease' }}>
-                      <div style={{ width:28, height:28, borderRadius:'50%', flexShrink:0, background: selected ? '#4a9eff' : '#fff', border:`2px solid ${selected ? '#4a9eff' : '#e2e6ed'}`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700, color: selected ? '#fff' : '#8a94a6', transition:'background 0.2s ease, border-color 0.2s ease' }}>
+                    <button key={oi} onClick={() => handleAnswer(oi)} className="press-btn option-btn" style={{ width:'100%', padding:'14px 18px', background: selected ? 'rgba(74,158,255,0.08)' : '#fafbfc', border:`2px solid ${selected ? '#2e87c3' : '#e2e6ed'}`, borderRadius:'12px', cursor:'pointer', display:'flex', alignItems:'center', gap:'12px', textAlign:'left', transition:'background 0.2s ease, border-color 0.2s ease' }}>
+                      <div style={{ width:28, height:28, borderRadius:'50%', flexShrink:0, background: selected ? '#2e87c3' : '#fff', border:`2px solid ${selected ? '#2e87c3' : '#e2e6ed'}`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700, color: selected ? '#fff' : '#8a94a6', transition:'background 0.2s ease, border-color 0.2s ease' }}>
                         {selected ? '✓' : String.fromCharCode(65+oi)}
                       </div>
                       <span style={{ fontSize:'14px', fontWeight: selected ? 600 : 400, color: selected ? '#1a1a2e' : '#444' }}>{opt}</span>
@@ -414,7 +414,7 @@ function QuizPageContent() {
         <div style={{ position:'fixed', bottom:0, left:0, right:0, background:'#fff', borderTop:'1px solid #e2e6ed', paddingTop: isMobile ? '12px' : '14px', paddingBottom: isMobile ? '12px' : '14px', paddingLeft: isMobile ? '16px' : '32px', paddingRight: isMobile ? '16px' : '32px', display:'flex', justifyContent:'space-between', alignItems:'center', gap:'12px', zIndex:100 }}>
           <button onClick={() => setCurrent(c => Math.max(0,c-1))} disabled={current===0} className="press-btn" style={{ paddingTop:'10px', paddingBottom:'10px', paddingLeft:'24px', paddingRight:'24px', borderRadius:'10px', border:'1.5px solid #e2e6ed', background:'#fff', cursor: current===0 ? 'not-allowed' : 'pointer', fontSize:'14px', fontWeight:600, color: current===0 ? '#b0b8c8' : '#1a1a2e' }}>← Previous</button>
           {current < questions.length-1 ? (
-            <button onClick={() => setCurrent(c => c+1)} disabled={selectedAnswer===undefined} className="press-btn" style={{ paddingTop:'10px', paddingBottom:'10px', paddingLeft:'28px', paddingRight:'28px', borderRadius:'10px', border:'none', background: selectedAnswer!==undefined ? 'linear-gradient(135deg,#4a9eff,#2563eb)' : '#e2e6ed', cursor: selectedAnswer!==undefined ? 'pointer' : 'not-allowed', fontSize:'14px', fontWeight:700, color: selectedAnswer!==undefined ? '#fff' : '#b0b8c8' }}>Next →</button>
+            <button onClick={() => setCurrent(c => c+1)} disabled={selectedAnswer===undefined} className="press-btn" style={{ paddingTop:'10px', paddingBottom:'10px', paddingLeft:'28px', paddingRight:'28px', borderRadius:'10px', border:'none', background: selectedAnswer!==undefined ? 'linear-gradient(135deg,#2e87c3,#1d5a82)' : '#e2e6ed', cursor: selectedAnswer!==undefined ? 'pointer' : 'not-allowed', fontSize:'14px', fontWeight:700, color: selectedAnswer!==undefined ? '#fff' : '#b0b8c8' }}>Next →</button>
           ) : (
             <button onClick={goToResults} disabled={!allAnswered} className="press-btn" style={{ paddingTop:'10px', paddingBottom:'10px', paddingLeft:'28px', paddingRight:'28px', borderRadius:'10px', border:'none', background: allAnswered ? 'linear-gradient(135deg,#3ee87a,#1ab55c)' : '#e2e6ed', cursor: allAnswered ? 'pointer' : 'not-allowed', fontSize:'14px', fontWeight:700, color: allAnswered ? '#fff' : '#b0b8c8' }}>
               {allAnswered ? 'Submit Quiz ✓' : `${questions.length-answeredCount} unanswered`}
@@ -465,7 +465,7 @@ function QuizPageContent() {
           <button onClick={handleRetry} className="press-btn" style={{ flex:1, minWidth:140, padding:'12px', background:'#fff', border:'1.5px solid #e2e6ed', borderRadius:'10px', fontSize:'14px', fontWeight:600, color:'#1a1a2e', cursor:'pointer' }}>🔄 Retry Quiz</button>
           {passed && (
             <Link href="/courses" style={{ textDecoration:'none', flex:1, minWidth:140 }}>
-              <button className="press-btn" style={{ width:'100%', padding:'12px', background:'linear-gradient(135deg,#4a9eff,#2563eb)', border:'none', borderRadius:'10px', fontSize:'14px', fontWeight:700, color:'#fff', cursor:'pointer' }}>▶ Next Lesson</button>
+              <button className="press-btn" style={{ width:'100%', padding:'12px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', fontSize:'14px', fontWeight:700, color:'#fff', cursor:'pointer' }}>▶ Next Lesson</button>
             </Link>
           )}
         </div>
@@ -497,7 +497,7 @@ function QuizPageContent() {
                   })}
                 </div>
                 <div style={{ marginTop:'10px', marginLeft:'34px', padding:'10px 14px', borderRadius:'8px', background:'rgba(74,158,255,0.06)', border:'1px solid rgba(74,158,255,0.15)' }}>
-                  <span style={{ fontSize:'12px', fontWeight:700, color:'#4a9eff' }}>Explanation: </span>
+                  <span style={{ fontSize:'12px', fontWeight:700, color:'#2e87c3' }}>Explanation: </span>
                   <span style={{ fontSize:'12.5px', color:'#444' }}>{q.explanation}</span>
                 </div>
               </div>

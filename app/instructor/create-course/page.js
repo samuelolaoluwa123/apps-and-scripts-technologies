@@ -93,7 +93,7 @@ export default function CreateCoursePage() {
         </button>
         <div style={{ width: '1px', height: '20px', background: 'rgba(255,255,255,0.1)' }} />
         <div style={{ width: '32px', height: '32px', borderRadius: '9px', background: '#1e3a5f', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4a9eff" strokeWidth="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2e87c3" strokeWidth="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </div>
         {!isMobile && (
           <div>
@@ -108,7 +108,7 @@ export default function CreateCoursePage() {
           style={{ padding: '7px 14px', background: 'rgba(255,255,255,0.07)', color: savedDraft ? '#3ee87a' : 'rgba(255,255,255,0.75)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '9px', fontSize: '12px', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.18s', whiteSpace: 'nowrap' }}>
           {savedDraft ? '✓ Saved' : 'Save draft'}
         </button>
-        <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#1e3a5f', color: '#4a9eff', fontSize: '11px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid rgba(74,158,255,0.3)' }}>AO</div>
+        <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#1e3a5f', color: '#2e87c3', fontSize: '11px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid rgba(74,158,255,0.3)' }}>AO</div>
       </header>
 
       <div style={{ marginTop: '62px', minHeight: 'calc(100vh - 62px)', display: 'flex', flexDirection: 'column' }}>
@@ -126,7 +126,7 @@ export default function CreateCoursePage() {
                   onClick={() => isDone && setStep(num)}
                   style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: `${isMobile ? '12px' : '16px'} ${isMobile ? '8px' : '16px'} ${isMobile ? '12px' : '16px'} 0`, cursor: isDone ? 'pointer' : 'default', flex: 1, minWidth: 0, position: 'relative' }}
                 >
-                  <div style={{ width: '26px', height: '26px', minWidth: '26px', borderRadius: '50%', border: `2px solid ${isActive ? '#4a9eff' : isDone ? 'rgba(62,232,122,0.4)' : '#e2e6ed'}`, background: isActive ? '#4a9eff' : isDone ? 'rgba(62,232,122,0.13)' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 700, color: isActive ? '#fff' : isDone ? '#1a8a46' : '#b0b8c8', transition: 'all 0.2s' }}>
+                  <div style={{ width: '26px', height: '26px', minWidth: '26px', borderRadius: '50%', border: `2px solid ${isActive ? '#2e87c3' : isDone ? 'rgba(62,232,122,0.4)' : '#e2e6ed'}`, background: isActive ? '#2e87c3' : isDone ? 'rgba(62,232,122,0.13)' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 700, color: isActive ? '#fff' : isDone ? '#1a8a46' : '#b0b8c8', transition: 'all 0.2s' }}>
                     {isDone ? '✓' : num}
                   </div>
                   {!isMobile && (
@@ -189,13 +189,13 @@ export default function CreateCoursePage() {
                     style={{ border: `2px dashed ${thumbUploaded ? 'rgba(62,232,122,0.4)' : '#e2e6ed'}`, borderRadius: '12px', padding: isMobile ? '20px' : '28px 20px', textAlign: 'center', cursor: 'pointer', background: thumbUploaded ? 'rgba(62,232,122,0.06)' : '#fafbfc', transition: 'all 0.18s' }}
                   >
                     <div style={{ width: '42px', height: '42px', borderRadius: '11px', background: 'rgba(74,158,255,0.13)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px' }}>
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a9eff" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e87c3" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                     </div>
                     <div style={{ fontSize: '13px', fontWeight: 600, color: thumbUploaded ? '#1a8a46' : '#1a1a2e', marginBottom: '4px' }}>
                       {thumbUploaded ? '✓ thumbnail.jpg uploaded' : 'Upload thumbnail image'}
                     </div>
                     {!thumbUploaded && <div style={{ fontSize: '12px', color: '#8a94a6', marginBottom: '10px' }}>Drag and drop or click to browse</div>}
-                    {!thumbUploaded && <div style={{ display: 'inline-block', padding: '6px 16px', background: 'rgba(74,158,255,0.13)', color: '#4a9eff', border: '1px solid rgba(74,158,255,0.25)', borderRadius: '8px', fontSize: '12px', fontWeight: 600 }}>Choose image</div>}
+                    {!thumbUploaded && <div style={{ display: 'inline-block', padding: '6px 16px', background: 'rgba(74,158,255,0.13)', color: '#2e87c3', border: '1px solid rgba(74,158,255,0.25)', borderRadius: '8px', fontSize: '12px', fontWeight: 600 }}>Choose image</div>}
                   </div>
                 </div>
 
@@ -220,7 +220,7 @@ export default function CreateCoursePage() {
 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
                   <span style={{ fontSize: '13px', color: '#8a94a6' }}>{modules.length} module{modules.length !== 1 ? 's' : ''} · {totalLessons} lesson{totalLessons !== 1 ? 's' : ''}</span>
-                  <button onClick={addModule} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', background: 'rgba(74,158,255,0.13)', color: '#4a9eff', border: '1px solid rgba(74,158,255,0.25)', borderRadius: '9px', fontSize: '12px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.15s' }}>
+                  <button onClick={addModule} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', background: 'rgba(74,158,255,0.13)', color: '#2e87c3', border: '1px solid rgba(74,158,255,0.25)', borderRadius: '9px', fontSize: '12px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.15s' }}>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     Add module
                   </button>
@@ -277,8 +277,8 @@ export default function CreateCoursePage() {
                   <label style={fieldLabel}>Access type <span style={{ color: '#e84040' }}>*</span></label>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                     {[{ id:'free', label:'Free', desc:'Open to all students', icon:<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/> }, { id:'paid', label:'Paid', desc:'Set your own price in ₦', icon:<><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></> }].map((opt) => (
-                      <div key={opt.id} onClick={() => setPricingMode(opt.id)} style={{ padding: '14px', border: `2px solid ${pricingMode === opt.id ? '#4a9eff' : '#e2e6ed'}`, borderRadius: '12px', cursor: 'pointer', background: pricingMode === opt.id ? 'rgba(74,158,255,0.13)' : '#fff', transition: 'all 0.18s', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <div style={{ width: '34px', height: '34px', minWidth: '34px', borderRadius: '9px', background: pricingMode === opt.id ? '#4a9eff' : '#eef1f6', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'background 0.18s' }}>
+                      <div key={opt.id} onClick={() => setPricingMode(opt.id)} style={{ padding: '14px', border: `2px solid ${pricingMode === opt.id ? '#2e87c3' : '#e2e6ed'}`, borderRadius: '12px', cursor: 'pointer', background: pricingMode === opt.id ? 'rgba(74,158,255,0.13)' : '#fff', transition: 'all 0.18s', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <div style={{ width: '34px', height: '34px', minWidth: '34px', borderRadius: '9px', background: pricingMode === opt.id ? '#2e87c3' : '#eef1f6', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'background 0.18s' }}>
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={pricingMode === opt.id ? '#fff' : '#8a94a6'} strokeWidth="2">{opt.icon}</svg>
                         </div>
                         <div>
@@ -347,7 +347,7 @@ export default function CreateCoursePage() {
                   <div key={section.title} style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.07)', borderRadius: '12px', overflow: 'hidden', marginBottom: '12px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: '#eef1f6', borderBottom: '1px solid rgba(0,0,0,0.07)' }}>
                       <div style={{ fontSize: '12px', fontWeight: 700, color: '#1a1a2e', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{section.title}</div>
-                      <button onClick={() => setStep(section.step)} style={{ fontSize: '12px', fontWeight: 600, color: '#4a9eff', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>Edit</button>
+                      <button onClick={() => setStep(section.step)} style={{ fontSize: '12px', fontWeight: 600, color: '#2e87c3', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>Edit</button>
                     </div>
                     <div style={{ padding: '12px 16px' }}>
                       {section.rows.map(([label, value]) => (
@@ -369,7 +369,7 @@ export default function CreateCoursePage() {
                   <button onClick={() => { setSavedDraft(true); setTimeout(() => setSavedDraft(false), 2000) }} style={{ flex: 1, padding: '13px', background: '#fff', color: '#1a1a2e', border: '1.5px solid rgba(0,0,0,0.07)', borderRadius: '11px', fontSize: '14px', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', minWidth: '120px', transition: 'all 0.15s' }}>
                     Save as draft
                   </button>
-                  <button onClick={() => setPublished(true)} style={{ flex: 1, padding: '13px', background: published ? '#1a8a46' : '#4a9eff', color: '#fff', border: 'none', borderRadius: '11px', fontSize: '14px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', minWidth: '160px', transition: 'background 0.2s' }}>
+                  <button onClick={() => setPublished(true)} style={{ flex: 1, padding: '13px', background: published ? '#1a8a46' : '#2e87c3', color: '#fff', border: 'none', borderRadius: '11px', fontSize: '14px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', minWidth: '160px', transition: 'background 0.2s' }}>
                     {published ? '✓ Course published!' : '🚀 Publish course'}
                   </button>
                 </div>
@@ -389,10 +389,10 @@ export default function CreateCoursePage() {
                   <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                   </div>
-                  <span style={{ position: 'absolute', top: '10px', left: '10px', padding: '2px 8px', borderRadius: '5px', fontSize: '10px', fontWeight: 700, background: 'rgba(74,158,255,0.25)', color: '#4a9eff', border: '1px solid rgba(74,158,255,0.3)' }}>New</span>
+                  <span style={{ position: 'absolute', top: '10px', left: '10px', padding: '2px 8px', borderRadius: '5px', fontSize: '10px', fontWeight: 700, background: 'rgba(74,158,255,0.25)', color: '#2e87c3', border: '1px solid rgba(74,158,255,0.3)' }}>New</span>
                 </div>
                 <div style={{ padding: '12px' }}>
-                  <div style={{ fontSize: '11px', fontWeight: 700, color: '#4a9eff', textTransform: 'uppercase', marginBottom: '5px' }}>{form.category || 'Category'}</div>
+                  <div style={{ fontSize: '11px', fontWeight: 700, color: '#2e87c3', textTransform: 'uppercase', marginBottom: '5px' }}>{form.category || 'Category'}</div>
                   <div style={{ fontSize: '13px', fontWeight: 600, color: '#1a1a2e', lineHeight: 1.4, marginBottom: '4px', minHeight: '18px' }}>{form.title || 'Your course title will appear here'}</div>
                   <div style={{ fontSize: '11px', color: '#8a94a6', marginBottom: '8px' }}>Amaka Okafor</div>
                   <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', marginBottom: '10px' }}>
@@ -403,7 +403,7 @@ export default function CreateCoursePage() {
                     <span style={{ fontSize: '16px', fontWeight: 700, color: pricingMode === 'free' ? '#1a8a46' : '#1a1a2e' }}>
                       {pricingMode === 'free' ? 'Free' : form.price ? `₦${Number(form.price).toLocaleString()}` : '₦—'}
                     </span>
-                    <span style={{ padding: '5px 12px', background: '#4a9eff', color: '#fff', borderRadius: '7px', fontSize: '11px', fontWeight: 700 }}>Enrol now</span>
+                    <span style={{ padding: '5px 12px', background: '#2e87c3', color: '#fff', borderRadius: '7px', fontSize: '11px', fontWeight: 700 }}>Enrol now</span>
                   </div>
                 </div>
               </div>
@@ -439,7 +439,7 @@ export default function CreateCoursePage() {
               ← Previous
             </button>
             {step < steps.length && (
-              <button onClick={() => setStep(s => s + 1)} style={{ padding: '9px 24px', background: '#4a9eff', color: '#fff', border: 'none', borderRadius: '9px', fontSize: '13px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: '6px', transition: 'background 0.15s' }}>
+              <button onClick={() => setStep(s => s + 1)} style={{ padding: '9px 24px', background: '#2e87c3', color: '#fff', border: 'none', borderRadius: '9px', fontSize: '13px', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: '6px', transition: 'background 0.15s' }}>
                 Continue <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
             )}

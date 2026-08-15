@@ -40,7 +40,7 @@ function SectionHeader({ title, subtitle, action, actionHref }) {
 
 function StatCard({ icon, label, value, pill, pillColor, dark, className = '' }) {
   const pillBg   = { blue:'rgba(74,158,255,0.15)', green:'rgba(62,232,122,0.15)', amber:'rgba(245,166,35,0.15)', purple:'rgba(140,100,255,0.15)' }
-  const pillText = { blue:'#4a9eff', green:'#3ee87a', amber:'#f5a623', purple:'#8c64ff' }
+  const pillText = { blue:'#2e87c3', green:'#3ee87a', amber:'#f5a623', purple:'#8c64ff' }
   const iconBg   = { blue:'rgba(74,158,255,0.12)', green:'rgba(62,232,122,0.12)', amber:'rgba(245,166,35,0.12)', purple:'rgba(140,100,255,0.12)' }
   return (
     <div className={`hover-lift ${className}`} style={{ background: dark ? '#1a2d45' : '#fff', borderRadius:'14px', border:'1px solid rgba(0,0,0,0.07)', padding:'20px 22px' }}>
@@ -182,7 +182,7 @@ export default function StudentDashboard() {
               Hello, <span style={{ fontWeight:900 }}>{displayName}</span> 👋
             </h1>
             <div style={{ fontSize:'13px', color:'rgba(255,255,255,0.55)', display:'flex', alignItems:'center', gap:'10px', flexWrap:'wrap' }}>
-              <span>Apps & Scripts Summer Bootcamp</span>
+              <span>Apps & Scripts Technologies</span>
               {streak > 0 && (
                 <span style={{ display:'inline-flex', alignItems:'center', gap:'4px', background:'rgba(245,166,35,0.18)', color:'#f5a623', fontWeight:700, fontSize:'12px', padding:'2px 10px', borderRadius:'20px' }}>
                   🔥 {streak}-day streak
@@ -196,7 +196,7 @@ export default function StudentDashboard() {
                 <button className="press-btn" style={{ padding:'9px 18px', background:'rgba(255,255,255,0.08)', border:'1.5px solid rgba(255,255,255,0.15)', borderRadius:'10px', fontSize:'13px', fontWeight:600, color:'#fff', cursor:'pointer' }}>Browse courses</button>
               </Link>
               <Link href={enrollments[0] ? `/student/course/${enrollments[0].course?.id}` : '/courses'} style={{ textDecoration:'none' }}>
-                <button className="press-btn" style={{ padding:'9px 18px', background:'linear-gradient(135deg,#4a9eff,#2563eb)', border:'none', borderRadius:'10px', fontSize:'13px', fontWeight:700, color:'#fff', cursor:'pointer', boxShadow:'0 4px 14px rgba(74,158,255,0.35)' }}>Continue learning</button>
+                <button className="press-btn" style={{ padding:'9px 18px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', fontSize:'13px', fontWeight:700, color:'#fff', cursor:'pointer', boxShadow:'0 4px 14px rgba(74,158,255,0.35)' }}>Continue learning</button>
               </Link>
             </div>
           )}
@@ -225,26 +225,26 @@ export default function StudentDashboard() {
                   <div style={{ fontWeight:600, fontSize:'14px', color:'#1a1a2e', marginBottom:'6px' }}>No courses yet</div>
                   <div style={{ fontSize:'13px', color:'#8a94a6', marginBottom:'16px' }}>Enrol in a course to start learning</div>
                   <Link href="/courses" style={{ textDecoration:'none' }}>
-                    <button style={{ padding:'9px 20px', background:'linear-gradient(135deg,#4a9eff,#2563eb)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'13px', cursor:'pointer' }}>Browse Courses</button>
+                    <button style={{ padding:'9px 20px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'13px', cursor:'pointer' }}>Browse Courses</button>
                   </Link>
                 </div>
               ) : (
                 enrollments.map((enr, i) => (
                   <div key={enr.id} className="row-hover" style={{ display:'flex', alignItems:'center', gap:'12px', paddingBottom: i < enrollments.length-1 ? '14px' : '0', marginBottom: i < enrollments.length-1 ? '14px' : '0', borderBottom: i < enrollments.length-1 ? '1px solid #f5f5f5' : 'none' }}>
-                    <div style={{ width:38, height:38, borderRadius:'10px', flexShrink:0, background: enr.course?.gradient || 'linear-gradient(135deg,#4a9eff,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'16px' }}>
+                    <div style={{ width:38, height:38, borderRadius:'10px', flexShrink:0, background: enr.course?.gradient || 'linear-gradient(135deg,#2e87c3,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'16px' }}>
                       {enr.course?.icon || '📚'}
                     </div>
                     <div style={{ flex:1, minWidth:0 }}>
                       <div style={{ fontWeight:600, fontSize:'13.5px', color:'#1a1a2e', marginBottom:'2px', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{enr.course?.title}</div>
                       <div style={{ fontSize:'11.5px', color:'#8a94a6', marginBottom:'6px' }}>{enr.course?.category}</div>
                       <div style={{ height:4, background:'#eef1f6', borderRadius:3, overflow:'hidden' }}>
-                        <div className="progress-bar-anim" style={{ height:'100%', width:`${enr.progress_pct}%`, background:'#4a9eff', borderRadius:3 }} />
+                        <div className="progress-bar-anim" style={{ height:'100%', width:`${enr.progress_pct}%`, background:'#2e87c3', borderRadius:3 }} />
                       </div>
                     </div>
                     <div style={{ textAlign:'right', flexShrink:0 }}>
-                      <div style={{ fontSize:'13px', fontWeight:700, color:'#4a9eff', marginBottom:'6px' }}>{enr.progress_pct}%</div>
+                      <div style={{ fontSize:'13px', fontWeight:700, color:'#2e87c3', marginBottom:'6px' }}>{enr.progress_pct}%</div>
                       <Link href={`/student/course/${enr.course?.id}`} style={{ textDecoration:'none' }}>
-                        <button className="press-btn" style={{ padding:'4px 12px', background: enr.status==='completed' ? 'rgba(62,232,122,0.1)' : 'rgba(74,158,255,0.1)', border:`1.5px solid ${enr.status==='completed' ? '#3ee87a' : '#4a9eff'}`, borderRadius:'7px', fontSize:'11.5px', fontWeight:600, color: enr.status==='completed' ? '#3ee87a' : '#4a9eff', cursor:'pointer' }}>
+                        <button className="press-btn" style={{ padding:'4px 12px', background: enr.status==='completed' ? 'rgba(62,232,122,0.1)' : 'rgba(74,158,255,0.1)', border:`1.5px solid ${enr.status==='completed' ? '#3ee87a' : '#2e87c3'}`, borderRadius:'7px', fontSize:'11.5px', fontWeight:600, color: enr.status==='completed' ? '#3ee87a' : '#2e87c3', cursor:'pointer' }}>
                           {enr.status === 'completed' ? 'Review' : 'Resume'}
                         </button>
                       </Link>
@@ -261,13 +261,13 @@ export default function StudentDashboard() {
                 {BARS.map((b, i) => (
                   <div key={b.day} style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'4px', height:'100%', justifyContent:'flex-end' }}>
                     <div style={{ fontSize:'9px', color:'#8a94a6', fontWeight:600 }}>{b.h}h</div>
-                    <div className={`bar-rise d${Math.min(i+1,6)}`} style={{ width:'100%', maxWidth:28, height:`${(b.h/5)*68}px`, background: b.day==='Fri' ? 'linear-gradient(180deg,#4a9eff,#2563eb)' : 'rgba(74,158,255,0.16)', borderRadius:'5px 5px 0 0' }} />
+                    <div className={`bar-rise d${Math.min(i+1,6)}`} style={{ width:'100%', maxWidth:28, height:`${(b.h/5)*68}px`, background: b.day==='Fri' ? 'linear-gradient(180deg,#2e87c3,#1d5a82)' : 'rgba(74,158,255,0.16)', borderRadius:'5px 5px 0 0' }} />
                   </div>
                 ))}
               </div>
               <div style={{ display:'flex', gap: isMobile ? '4px' : '10px', marginTop:'6px' }}>
                 {BARS.map(b => (
-                  <div key={b.day} style={{ flex:1, textAlign:'center', fontSize:'9px', color: b.day==='Fri' ? '#4a9eff' : '#8a94a6', fontWeight: b.day==='Fri' ? 700 : 400 }}>{b.day}</div>
+                  <div key={b.day} style={{ flex:1, textAlign:'center', fontSize:'9px', color: b.day==='Fri' ? '#2e87c3' : '#8a94a6', fontWeight: b.day==='Fri' ? 700 : 400 }}>{b.day}</div>
                 ))}
               </div>
             </Card>
@@ -303,10 +303,10 @@ export default function StudentDashboard() {
               <div style={{ marginBottom:'12px' }}>
                 <div style={{ display:'flex', justifyContent:'space-between', marginBottom:'8px' }}>
                   <span style={{ fontSize:'13px', color:'#8a94a6' }}>Current XP</span>
-                  <span style={{ fontSize:'13px', fontWeight:700, color:'#4a9eff' }}>{xp} / 1000</span>
+                  <span style={{ fontSize:'13px', fontWeight:700, color:'#2e87c3' }}>{xp} / 1000</span>
                 </div>
                 <div style={{ height:8, background:'#eef1f6', borderRadius:4, overflow:'hidden' }}>
-                  <div className="progress-bar-anim" style={{ height:'100%', width:`${Math.min((xp/1000)*100,100)}%`, background:'linear-gradient(90deg,#4a9eff,#3ee87a)', borderRadius:4 }} />
+                  <div className="progress-bar-anim" style={{ height:'100%', width:`${Math.min((xp/1000)*100,100)}%`, background:'linear-gradient(90deg,#2e87c3,#3ee87a)', borderRadius:4 }} />
                 </div>
                 <div style={{ fontSize:'11.5px', color:'#8a94a6', marginTop:'6px' }}>
                   {xp >= 1000 ? '🎉 Level 2 unlocked!' : `${1000 - xp} XP to next level`}
@@ -334,7 +334,7 @@ export default function StudentDashboard() {
               <SectionHeader title="Quick actions" />
               <div style={{ display:'flex', flexDirection:'column', gap:'10px' }}>
                 {[
-                  { label:'Browse all courses',      href:'/courses',                         icon:'📚', color:'#4a9eff', bg:'rgba(74,158,255,0.08)' },
+                  { label:'Browse all courses',      href:'/courses',                         icon:'📚', color:'#2e87c3', bg:'rgba(74,158,255,0.08)' },
                   { label:'View my certificates',    href:'/student/certificates/cert-1',     icon:'🏆', color:'#8c64ff', bg:'rgba(140,100,255,0.08)' },
                   { label:'Take a quiz',             href:'/student/quizzes',                 icon:'✏️', color:'#f5a623', bg:'rgba(245,166,35,0.08)' },
                   { label:'Account settings',        href:'/student/settings',                icon:'⚙️', color:'#3ee87a', bg:'rgba(62,232,122,0.08)' },
@@ -353,7 +353,7 @@ export default function StudentDashboard() {
             <Card className="anim-slide-up d3" style={{ padding:cardPad }}>
               <SectionHeader title="Announcements" />
               {[
-                { title:'Welcome to the Bootcamp!', body:'We are thrilled to have you. Explore the courses and start learning today.', time:'Just now', dot:'#4a9eff' },
+                { title:'Welcome to Apps & Scripts!', body:'We are thrilled to have you. Explore the courses and start learning today.', time:'Just now', dot:'#2e87c3' },
                 { title:'Live classes starting soon', body:'Your tutor will share the live class link via this platform. Stay tuned!', time:'1 day ago', dot:'#3ee87a' },
               ].map((a, i, arr) => (
                 <div key={i} style={{ display:'flex', gap:'10px', paddingBottom: i < arr.length-1 ? '14px' : '0', marginBottom: i < arr.length-1 ? '14px' : '0', borderBottom: i < arr.length-1 ? '1px solid #f5f5f5' : 'none' }}>
@@ -374,7 +374,7 @@ export default function StudentDashboard() {
                   <button className="press-btn" style={{ width:'100%', padding:'11px', background:'#fff', border:'1.5px solid #e2e6ed', borderRadius:'10px', fontSize:'13px', fontWeight:600, color:'#1a1a2e', cursor:'pointer' }}>Browse</button>
                 </Link>
                 <Link href={enrollments[0] ? `/student/course/${enrollments[0].course?.id}` : '/courses'} style={{ textDecoration:'none', flex:1 }}>
-                  <button className="press-btn" style={{ width:'100%', padding:'11px', background:'linear-gradient(135deg,#4a9eff,#2563eb)', border:'none', borderRadius:'10px', fontSize:'13px', fontWeight:700, color:'#fff', cursor:'pointer' }}>Continue</button>
+                  <button className="press-btn" style={{ width:'100%', padding:'11px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', fontSize:'13px', fontWeight:700, color:'#fff', cursor:'pointer' }}>Continue</button>
                 </Link>
               </div>
             )}
