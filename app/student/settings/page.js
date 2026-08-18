@@ -30,8 +30,8 @@ function InputField({ label, value, onChange, type='text', placeholder, hint, er
   return (
     <div style={{ marginBottom:'18px' }}>
       <label style={{ display:'block', fontSize:'13px', fontWeight:600, color:'#1a1a2e', marginBottom:'6px' }}>{label}</label>
-      <input type={type} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} disabled={disabled}
-        style={{ width:'100%', padding:'10px 14px', fontSize:'14px', border:`1.5px solid ${error?'#e84040':'#e2e6ed'}`, borderRadius:'10px', outline:'none', color: disabled?'#8a94a6':'#1a1a2e', background: disabled?'#f9fafb':'#fafbfc', boxSizing:'border-box', fontFamily:'Inter,sans-serif' }} />
+      <input type={type} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} disabled={disabled} className="focus-input"
+        style={{ width:'100%', padding:'10px 14px', fontSize:'14px', border:`1.5px solid ${error?'#e84040':'#e2e6ed'}`, borderRadius:'10px', outline:'none', color: disabled?'#8a94a6':'#1a1a2e', background: disabled?'#f9fafb':'#fafbfc', boxSizing:'border-box', fontFamily:'Inter,sans-serif', transition:'border-color 0.2s ease, box-shadow 0.2s ease' }} />
       {hint  && !error && <div style={{ fontSize:'12px', color:'#8a94a6', marginTop:'5px' }}>{hint}</div>}
       {error && <div style={{ fontSize:'12px', color:'#e84040', marginTop:'5px' }}>{error}</div>}
     </div>
@@ -45,8 +45,8 @@ function Toggle({ checked, onChange, label, description }) {
         <div style={{ fontSize:'14px', fontWeight:600, color:'#1a1a2e' }}>{label}</div>
         {description && <div style={{ fontSize:'12.5px', color:'#8a94a6', marginTop:'2px' }}>{description}</div>}
       </div>
-      <button onClick={() => onChange(!checked)} style={{ width:44, height:24, borderRadius:'12px', border:'none', background: checked?'#2e87c3':'#e2e6ed', cursor:'pointer', position:'relative', transition:'background 0.2s', flexShrink:0 }}>
-        <div style={{ position:'absolute', top:'3px', left: checked?'22px':'3px', width:18, height:18, borderRadius:'50%', background:'#fff', transition:'left 0.2s', boxShadow:'0 1px 4px rgba(0,0,0,0.15)' }} />
+      <button onClick={() => onChange(!checked)} className="press-btn" style={{ width:44, height:24, borderRadius:'12px', border:'none', background: checked?'#2e87c3':'#e2e6ed', cursor:'pointer', position:'relative', transition:'background 0.2s var(--ease-out)', flexShrink:0 }}>
+        <div style={{ position:'absolute', top:'3px', left: checked?'22px':'3px', width:18, height:18, borderRadius:'50%', background:'#fff', transition:'left 0.2s var(--ease-out)', boxShadow:'0 1px 4px rgba(0,0,0,0.15)' }} />
       </button>
     </div>
   )
@@ -54,7 +54,7 @@ function Toggle({ checked, onChange, label, description }) {
 
 function SaveButton({ onClick, saved, loading }) {
   return (
-    <button onClick={onClick} disabled={loading} style={{ padding:'10px 28px', background: saved?'rgba(62,232,122,0.13)':'linear-gradient(135deg,#2e87c3,#1d5a82)', border: saved?'1.5px solid #3ee87a':'none', borderRadius:'10px', color: saved?'#3ee87a':'#fff', fontWeight:700, fontSize:'14px', cursor: loading?'not-allowed':'pointer' }}>
+    <button onClick={onClick} disabled={loading} className="press-btn" style={{ padding:'10px 28px', background: saved?'rgba(62,232,122,0.13)':'linear-gradient(135deg,#2e87c3,#1d5a82)', border: saved?'1.5px solid #3ee87a':'none', borderRadius:'10px', color: saved?'#3ee87a':'#fff', fontWeight:700, fontSize:'14px', cursor: loading?'not-allowed':'pointer', transition:'background 0.2s ease, border-color 0.2s ease' }}>
       {loading?'Saving...':saved?'✓ Saved!':'Save Changes'}
     </button>
   )
@@ -208,7 +208,7 @@ export default function StudentSettings() {
         <div style={{ display:'grid', gridTemplateColumns: isNarrow?'1fr':'200px 1fr', gap: isMobile?'0':'28px', alignItems:'start' }}>
           <div style={{ background:'#fff', border:'1px solid rgba(0,0,0,0.07)', borderRadius:'14px', overflow:'hidden', marginBottom: isNarrow?'20px':'0', display: isNarrow?'flex':'block', overflowX: isNarrow?'auto':'visible' }}>
             {TABS.map(tab => (
-              <button key={tab.id} onClick={() => setActiveTab(tab.id)} style={{ width: isNarrow?'auto':'100%', display:'flex', alignItems:'center', gap: isNarrow?'6px':'10px', padding: isNarrow?'12px 16px':'13px 18px', background: activeTab===tab.id?'rgba(74,158,255,0.08)':'none', border:'none', borderLeft: !isNarrow&&activeTab===tab.id?'3px solid #2e87c3':!isNarrow?'3px solid transparent':'none', borderBottom: isNarrow?`2px solid ${activeTab===tab.id?'#2e87c3':'transparent'}`:'none', cursor:'pointer', textAlign:'left', whiteSpace:'nowrap' }}>
+              <button key={tab.id} onClick={() => setActiveTab(tab.id)} style={{ width: isNarrow?'auto':'100%', display:'flex', alignItems:'center', gap: isNarrow?'6px':'10px', padding: isNarrow?'12px 16px':'13px 18px', background: activeTab===tab.id?'rgba(74,158,255,0.08)':'none', border:'none', borderLeft: !isNarrow&&activeTab===tab.id?'3px solid #2e87c3':!isNarrow?'3px solid transparent':'none', borderBottom: isNarrow?`2px solid ${activeTab===tab.id?'#2e87c3':'transparent'}`:'none', cursor:'pointer', textAlign:'left', whiteSpace:'nowrap', transition:'background 0.2s ease, border-color 0.2s ease' }}>
                 <span style={{ fontSize:'16px' }}>{tab.icon}</span>
                 <span style={{ fontSize:'13.5px', fontWeight: activeTab===tab.id?700:500, color: activeTab===tab.id?'#2e87c3':'#8a94a6' }}>{tab.label}</span>
               </button>
@@ -229,7 +229,7 @@ export default function StudentSettings() {
                     </div>
                     <input ref={fileRef} type="file" accept="image/*" style={{ display:'none' }} onChange={handleAvatarUpload} />
                     <div>
-                      <button onClick={() => fileRef.current?.click()} disabled={uploadingPhoto} style={{ padding:'8px 20px', background:'rgba(74,158,255,0.1)', border:'1.5px solid #2e87c3', borderRadius:'8px', color:'#2e87c3', fontSize:'13px', fontWeight:600, cursor: uploadingPhoto ? 'not-allowed' : 'pointer', display:'block', marginBottom:'6px' }}>
+                      <button onClick={() => fileRef.current?.click()} disabled={uploadingPhoto} className="press-btn" style={{ padding:'8px 20px', background:'rgba(74,158,255,0.1)', border:'1.5px solid #2e87c3', borderRadius:'8px', color:'#2e87c3', fontSize:'13px', fontWeight:600, cursor: uploadingPhoto ? 'not-allowed' : 'pointer', display:'block', marginBottom:'6px' }}>
                         {uploadingPhoto ? 'Uploading...' : 'Upload Photo'}
                       </button>
                       <p style={{ fontSize:'12px', color:'#b0b8c8', margin:0 }}>JPG, PNG · Max 2MB</p>
@@ -259,7 +259,7 @@ export default function StudentSettings() {
             {activeTab === 'password' && (
               <div className="anim-fade-in">
                 <SettingsCard title="Change Password" subtitle="Use a strong password with at least 6 characters">
-                  {pwErrors.submit && <div style={{ padding:'12px 16px', background:'rgba(232,64,64,0.08)', border:'1px solid rgba(232,64,64,0.25)', borderRadius:'10px', marginBottom:'16px', fontSize:'13px', color:'#e84040' }}>{pwErrors.submit}</div>}
+                  {pwErrors.submit && <div className="anim-fade-in" style={{ padding:'12px 16px', background:'rgba(232,64,64,0.08)', border:'1px solid rgba(232,64,64,0.25)', borderRadius:'10px', marginBottom:'16px', fontSize:'13px', color:'#e84040' }}>{pwErrors.submit}</div>}
                   <InputField label="New Password" value={passwords.newPass} type="password" onChange={v => setPasswords(p => ({ ...p, newPass:v }))} error={pwErrors.newPass} placeholder="At least 6 characters" />
                   {passwords.newPass.length > 0 && (
                     <div style={{ marginTop:'-10px', marginBottom:'18px' }}>
@@ -317,7 +317,7 @@ export default function StudentSettings() {
                       <div style={{ fontSize:'14px', fontWeight:600, color:'#1a1a2e' }}>Delete Account</div>
                       <div style={{ fontSize:'12.5px', color:'#8a94a6', marginTop:'2px' }}>Permanently remove your account. This cannot be undone.</div>
                     </div>
-                    <button style={{ padding:'9px 20px', background:'none', border:'1.5px solid #e84040', borderRadius:'8px', color:'#e84040', fontSize:'13px', fontWeight:600, cursor:'pointer' }}>Delete Account</button>
+                    <button className="press-btn" style={{ padding:'9px 20px', background:'none', border:'1.5px solid #e84040', borderRadius:'8px', color:'#e84040', fontSize:'13px', fontWeight:600, cursor:'pointer' }}>Delete Account</button>
                   </div>
                 </SettingsCard>
               </div>

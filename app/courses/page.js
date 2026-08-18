@@ -111,12 +111,12 @@ export default function CoursesPage() {
           <div style={{ background:'#0f1b2d', padding: isTablet ? '28px 32px' : '36px 40px', position:'relative', overflow:'hidden' }}>
             <div style={{ position:'absolute', top:-60, right:-60, width:300, height:300, borderRadius:'50%', background:'radial-gradient(circle,rgba(74,158,255,0.1),transparent 70%)', pointerEvents:'none' }} />
             <div style={{ position:'relative' }}>
-              <span style={{ fontSize:'11px', fontWeight:700, letterSpacing:'1.5px', color:'rgba(255,255,255,0.4)', textTransform:'uppercase' }}>Apps & Scripts Technologies</span>
-              <h1 style={{ fontSize: isTablet ? '26px' : '32px', fontWeight:800, color:'#fff', margin:'8px 0 6px', letterSpacing:'-0.5px' }}>Browse all courses</h1>
-              <p style={{ fontSize:'14px', color:'rgba(255,255,255,0.5)', margin:'0 0 20px' }}>4 beginner-friendly courses · Taught by our expert tutor team · 100% free</p>
+              <span className="anim-slide-up" style={{ fontSize:'11px', fontWeight:700, letterSpacing:'1.5px', color:'rgba(255,255,255,0.4)', textTransform:'uppercase' }}>Apps & Scripts Technologies</span>
+              <h1 className="anim-slide-up" style={{ fontSize: isTablet ? '26px' : '32px', fontWeight:800, color:'#fff', margin:'8px 0 6px', letterSpacing:'-0.5px' }}>Browse all courses</h1>
+              <p className="anim-slide-up" style={{ fontSize:'14px', color:'rgba(255,255,255,0.5)', margin:'0 0 20px' }}>4 beginner-friendly courses · Taught by our expert tutor team · 100% free</p>
               <div style={{ display:'flex', gap:'16px' }}>
-                {[{ val:'4', label:'Courses' },{ val:'4', label:'Expert Tutors' },{ val:'100%', label:'Free' }].map(s => (
-                  <div key={s.label} style={{ background:'rgba(255,255,255,0.07)', padding:'10px 20px', borderRadius:'10px', textAlign:'center' }}>
+                {[{ val:'4', label:'Courses' },{ val:'4', label:'Expert Tutors' },{ val:'100%', label:'Free' }].map((s, i) => (
+                  <div key={s.label} className={`hover-lift anim-scale-in d${i+1}`} style={{ background:'rgba(255,255,255,0.07)', padding:'10px 20px', borderRadius:'10px', textAlign:'center' }}>
                     <div style={{ fontSize:'20px', fontWeight:800, color:'#2e87c3' }}>{s.val}</div>
                     <div style={{ fontSize:'11px', color:'rgba(255,255,255,0.4)', marginTop:'2px' }}>{s.label}</div>
                   </div>
@@ -136,26 +136,26 @@ export default function CoursesPage() {
           {/* Category tabs */}
           <div style={{ display:'flex', gap:'8px', flexWrap:'wrap', marginBottom:'24px' }}>
             {CATEGORIES.map(cat => (
-              <button key={cat} onClick={() => setCategory(cat)} style={{ padding:'7px 16px', borderRadius:'20px', border:'none', cursor:'pointer', fontSize:'13px', fontWeight: category===cat ? 700 : 500, background: category===cat ? '#2e87c3' : '#fff', color: category===cat ? '#fff' : '#8a94a6', boxShadow: category===cat ? '0 2px 8px rgba(74,158,255,0.3)' : 'none', whiteSpace:'nowrap' }}>{cat}</button>
+              <button key={cat} onClick={() => setCategory(cat)} className="press-btn" style={{ padding:'7px 16px', borderRadius:'20px', border:'none', cursor:'pointer', fontSize:'13px', fontWeight: category===cat ? 700 : 500, background: category===cat ? '#2e87c3' : '#fff', color: category===cat ? '#fff' : '#8a94a6', boxShadow: category===cat ? '0 2px 8px rgba(74,158,255,0.3)' : 'none', whiteSpace:'nowrap', transition:'background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease' }}>{cat}</button>
             ))}
           </div>
 
           {/* Grid */}
           {filtered.length === 0 ? (
-            <div style={{ textAlign:'center', padding:'60px 20px' }}>
+            <div className="anim-fade-in" style={{ textAlign:'center', padding:'60px 20px' }}>
               <div style={{ fontSize:'48px', marginBottom:'12px' }}>🔍</div>
               <div style={{ fontSize:'18px', fontWeight:700, color:'#1a1a2e', marginBottom:'6px' }}>No courses found</div>
             </div>
           ) : (
             <div style={{ display:'grid', gridTemplateColumns:cols, gap: isMobile ? '14px' : '18px' }}>
-              {filtered.map(course => {
+              {filtered.map((course, i) => {
                 const tutor       = getTutor(course.tutorKey)
                 const lessonCount = getLessonCount(course)
                 const isEnrolled  = enrolled[course.id]
                 const isEnrolling = enrolling[course.id]
 
                 return (
-                  <div key={course.id} style={{ background:'#fff', borderRadius:'14px', border:'1px solid rgba(0,0,0,0.07)', overflow:'hidden', display:'flex', flexDirection:'column' }}>
+                  <div key={course.id} className={`hover-lift anim-slide-up d${Math.min(i+1,6)}`} style={{ background:'#fff', borderRadius:'14px', border:'1px solid rgba(0,0,0,0.07)', overflow:'hidden', display:'flex', flexDirection:'column' }}>
                     {/* Thumbnail — clicking goes to course detail */}
                     <Link href={`/courses/${course.id}`} style={{ textDecoration:'none' }}>
                       <div style={{ height:'130px', background:course.gradient, display:'flex', alignItems:'center', justifyContent:'center', position:'relative', cursor:'pointer' }}>
@@ -189,7 +189,7 @@ export default function CoursesPage() {
                         {/* Only show Continue if enrolled, only show Enrol if not enrolled */}
                         {isEnrolled ? (
                           <Link href={`/student/course/${course.id}`} style={{ textDecoration:'none' }}>
-                            <button style={{ padding:'7px 16px', border:'none', borderRadius:'8px', cursor:'pointer', fontSize:'13px', fontWeight:700, background:'rgba(62,232,122,0.15)', color:'#3ee87a' }}>
+                            <button className="press-btn" style={{ padding:'7px 16px', border:'none', borderRadius:'8px', cursor:'pointer', fontSize:'13px', fontWeight:700, background:'rgba(62,232,122,0.15)', color:'#3ee87a' }}>
                               ▶ Continue
                             </button>
                           </Link>
@@ -197,6 +197,7 @@ export default function CoursesPage() {
                           <button
                             onClick={() => handleEnroll(course.id)}
                             disabled={isEnrolling}
+                            className="press-btn"
                             style={{ padding:'7px 16px', border:'none', borderRadius:'8px', cursor: isEnrolling ? 'not-allowed' : 'pointer', fontSize:'13px', fontWeight:700, background: isEnrolling ? '#e2e6ed' : 'linear-gradient(135deg,#2e87c3,#1d5a82)', color: isEnrolling ? '#b0b8c8' : '#fff', boxShadow: isEnrolling ? 'none' : '0 2px 8px rgba(74,158,255,0.3)' }}
                           >
                             {isEnrolling ? 'Enrolling...' : 'Enrol Free'}

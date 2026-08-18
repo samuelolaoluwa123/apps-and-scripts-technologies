@@ -28,7 +28,7 @@ function FeatureRow({ icon, text }) {
 
 function EnrolCard({ course, hasCertificate, enrolled, enrolling, onEnrol, wishlist, onWishlist }) {
   return (
-    <div style={{ background:'#fff', borderRadius:'16px', border:'1px solid rgba(0,0,0,0.08)', overflow:'hidden', boxShadow:'0 8px 32px rgba(0,0,0,0.08)' }}>
+    <div className="hover-lift" style={{ background:'#fff', borderRadius:'16px', border:'1px solid rgba(0,0,0,0.08)', overflow:'hidden', boxShadow:'0 8px 32px rgba(0,0,0,0.08)' }}>
       <div style={{ height:'160px', background:course.gradient, display:'flex', alignItems:'center', justifyContent:'center' }}>
         <div style={{ textAlign:'center' }}>
           <div style={{ fontSize:'40px', marginBottom:'6px' }}>{course.icon}</div>
@@ -45,17 +45,17 @@ function EnrolCard({ course, hasCertificate, enrolled, enrolling, onEnrol, wishl
 
         {enrolled ? (
           <Link href={`/student/course/${course.id}`} style={{ textDecoration:'none' }}>
-            <button style={{ width:'100%', padding:'13px', background:'#3ee87a', border:'none', borderRadius:'10px', color:'#0f1b2d', fontWeight:700, fontSize:'15px', cursor:'pointer', marginBottom:'10px' }}>
+            <button className="press-btn" style={{ width:'100%', padding:'13px', background:'#3ee87a', border:'none', borderRadius:'10px', color:'#0f1b2d', fontWeight:700, fontSize:'15px', cursor:'pointer', marginBottom:'10px' }}>
               ▶ Continue Learning
             </button>
           </Link>
         ) : (
-          <button onClick={onEnrol} disabled={enrolling} style={{ width:'100%', padding:'13px', background: enrolling?'#b0b8c8':'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'15px', cursor: enrolling?'not-allowed':'pointer', marginBottom:'10px', boxShadow: enrolling?'none':'0 4px 16px rgba(74,158,255,0.35)' }}>
+          <button onClick={onEnrol} disabled={enrolling} className="press-btn" style={{ width:'100%', padding:'13px', background: enrolling?'#b0b8c8':'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'15px', cursor: enrolling?'not-allowed':'pointer', marginBottom:'10px', boxShadow: enrolling?'none':'0 4px 16px rgba(74,158,255,0.35)' }}>
             {enrolling ? 'Enrolling...' : 'Enrol for Free'}
           </button>
         )}
 
-        <button onClick={onWishlist} style={{ width:'100%', padding:'10px', background:'none', border:`1.5px solid ${wishlist?'#8c64ff':'#e2e6ed'}`, borderRadius:'10px', color: wishlist?'#8c64ff':'#8a94a6', fontSize:'13.5px', fontWeight:600, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:'6px' }}>
+        <button onClick={onWishlist} className="press-btn" style={{ width:'100%', padding:'10px', background:'none', border:`1.5px solid ${wishlist?'#8c64ff':'#e2e6ed'}`, borderRadius:'10px', color: wishlist?'#8c64ff':'#8a94a6', fontSize:'13.5px', fontWeight:600, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:'6px', transition:'border-color 0.2s ease, color 0.2s ease' }}>
           {wishlist ? '♥ Saved' : '♡ Add to Wishlist'}
         </button>
 
@@ -205,7 +205,7 @@ export default function CourseDetailPage() {
             {/* Tabs */}
             <div style={{ display:'flex', borderBottom:'2px solid #e2e6ed', marginBottom:'28px', overflowX:'auto' }}>
               {TABS.map(tab => (
-                <button key={tab} onClick={() => setActiveTab(tab)} style={{ background:'none', border:'none', cursor:'pointer', padding:'12px 20px', fontSize:'14px', fontWeight: activeTab===tab?700:500, color: activeTab===tab?'#2e87c3':'#8a94a6', borderBottom: activeTab===tab?'2px solid #2e87c3':'2px solid transparent', marginBottom:'-2px', textTransform:'capitalize', whiteSpace:'nowrap' }}>{tab}</button>
+                <button key={tab} onClick={() => setActiveTab(tab)} style={{ background:'none', border:'none', cursor:'pointer', padding:'12px 20px', fontSize:'14px', fontWeight: activeTab===tab?700:500, color: activeTab===tab?'#2e87c3':'#8a94a6', borderBottom: activeTab===tab?'2px solid #2e87c3':'2px solid transparent', marginBottom:'-2px', textTransform:'capitalize', whiteSpace:'nowrap', transition:'color 0.2s ease, border-color 0.2s ease' }}>{tab}</button>
               ))}
             </div>
 
@@ -262,7 +262,7 @@ export default function CourseDetailPage() {
                         <span style={{ color:'rgba(255,255,255,0.4)', fontSize:'12px' }}>{group.modules.length} modules</span>
                       </button>
                       {openGroups[gi] && group.modules.map((mod, mi) => (
-                        <div key={mi} style={{ display:'flex', alignItems:'center', gap:'12px', padding:'12px 18px', background:'#fff', border:'1px solid rgba(0,0,0,0.07)', borderRadius:'10px', marginBottom:'6px' }}>
+                        <div key={mi} className="row-hover" style={{ display:'flex', alignItems:'center', gap:'12px', padding:'12px 18px', background:'#fff', border:'1px solid rgba(0,0,0,0.07)', borderRadius:'10px', marginBottom:'6px' }}>
                           <span style={{ width:24, height:24, borderRadius:'50%', flexShrink:0, background:'rgba(74,158,255,0.1)', color:'#2e87c3', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', fontWeight:700 }}>{mi+1}</span>
                           <span style={{ flex:1, fontSize:'13.5px', color:'#1a1a2e' }}>{mod.title}</span>
                           <span style={{ fontSize:'12px', color:'#8a94a6', whiteSpace:'nowrap' }}>{mod.lessonsCount} lessons</span>
@@ -272,7 +272,7 @@ export default function CourseDetailPage() {
                   ))
                 ) : (
                   course.modules.map((mod, mi) => (
-                    <div key={mi} style={{ display:'flex', alignItems:'center', gap:'12px', padding:'14px 18px', background:'#fff', border:'1px solid rgba(0,0,0,0.07)', borderRadius:'10px', marginBottom:'8px' }}>
+                    <div key={mi} className="row-hover" style={{ display:'flex', alignItems:'center', gap:'12px', padding:'14px 18px', background:'#fff', border:'1px solid rgba(0,0,0,0.07)', borderRadius:'10px', marginBottom:'8px' }}>
                       <span style={{ width:26, height:26, borderRadius:'50%', flexShrink:0, background:'rgba(74,158,255,0.1)', color:'#2e87c3', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:700 }}>{mi+1}</span>
                       <span style={{ flex:1, fontSize:'14px', color:'#1a1a2e', fontWeight:500 }}>{mod.title}</span>
                       <span style={{ fontSize:'12px', color:'#8a94a6', whiteSpace:'nowrap' }}>{mod.lessonsCount} lessons</span>
@@ -304,7 +304,7 @@ export default function CourseDetailPage() {
             <div style={{ padding:'32px 40px 32px 0', position:'sticky', top:'80px', alignSelf:'start' }}>
               <EnrolCard course={course} hasCertificate={hasCertificate} enrolled={enrolled} enrolling={enrolling} onEnrol={handleEnrol} wishlist={wishlist} onWishlist={() => setWishlist(w=>!w)} />
 
-              <div style={{ background:'#fff', border:'1px solid rgba(0,0,0,0.07)', borderRadius:'14px', padding:'20px', marginTop:'16px' }}>
+              <div className="anim-fade-in" style={{ background:'#fff', border:'1px solid rgba(0,0,0,0.07)', borderRadius:'14px', padding:'20px', marginTop:'16px' }}>
                 <h3 style={{ margin:'0 0 14px', fontSize:'14px', fontWeight:700, color:'#1a1a2e' }}>This course includes</h3>
                 {[
                   course.features.liveClasses && { icon:'🎥', text: course.features.liveClassesCompulsory?'Live classes (compulsory)':'Live classes included' },

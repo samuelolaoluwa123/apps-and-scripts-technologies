@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import DashboardShell from '../../../../components/layout/DashboardShell'
 import { supabase } from '../../../../lib/supabase'
+import Logo from '../../../../components/ui/Logo'
 
 export default function CertificatePage() {
   const params   = useParams()
@@ -60,7 +61,7 @@ export default function CertificatePage() {
       <DashboardShell role="student">
         <div style={{ display:'flex', alignItems:'center', justifyContent:'center', height:'80vh' }}>
           <div style={{ textAlign:'center' }}>
-            <div style={{ fontSize:'32px', marginBottom:'12px' }}>⏳</div>
+            <div className="anim-pulse" style={{ fontSize:'32px', marginBottom:'12px' }}>⏳</div>
             <div style={{ fontSize:'14px', color:'#8a94a6' }}>Loading certificates...</div>
           </div>
         </div>
@@ -71,14 +72,14 @@ export default function CertificatePage() {
   if (!cert) {
     return (
       <DashboardShell role="student">
-        <div style={{ padding: isMobile ? '20px 16px' : '40px', maxWidth:600, margin:'0 auto', textAlign:'center' }}>
+        <div className="anim-fade-in" style={{ padding: isMobile ? '20px 16px' : '40px', maxWidth:600, margin:'0 auto', textAlign:'center' }}>
           <div style={{ fontSize:'64px', marginBottom:'16px' }}>🏆</div>
           <h1 style={{ fontSize:'22px', fontWeight:800, color:'#1a1a2e', margin:'0 0 10px' }}>No certificates yet</h1>
           <p style={{ fontSize:'14px', color:'#8a94a6', marginBottom:'24px', lineHeight:1.6 }}>
             Complete a course that offers certificates to earn your first one. Keep learning!
           </p>
           <Link href="/courses" style={{ textDecoration:'none' }}>
-            <button style={{ padding:'11px 28px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'14px', cursor:'pointer' }}>Browse Courses</button>
+            <button className="press-btn" style={{ padding:'11px 28px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'14px', cursor:'pointer' }}>Browse Courses</button>
           </Link>
         </div>
       </DashboardShell>
@@ -92,14 +93,14 @@ export default function CertificatePage() {
     <DashboardShell role="student">
       <div style={{ paddingTop: isMobile ? '20px' : '32px', paddingLeft: isMobile ? '16px' : '40px', paddingRight: isMobile ? '16px' : '40px', paddingBottom:'40px', maxWidth:900, margin:'0 auto' }}>
 
-        <div style={{ marginBottom:'24px' }}>
-          <Link href="/student/dashboard" style={{ color:'#8a94a6', fontSize:'13px', textDecoration:'none', display:'inline-flex', alignItems:'center', gap:'6px', marginBottom:'12px' }}>← Back to Dashboard</Link>
+        <div className="anim-slide-up" style={{ marginBottom:'24px' }}>
+          <Link href="/student/dashboard" className="row-hover" style={{ color:'#8a94a6', fontSize:'13px', textDecoration:'none', display:'inline-flex', alignItems:'center', gap:'6px', marginBottom:'12px' }}>← Back to Dashboard</Link>
           <h1 style={{ fontSize: isMobile ? '20px' : '24px', fontWeight:800, color:'#1a1a2e', margin:'0 0 4px' }}>Certificate of Completion</h1>
           <p style={{ fontSize:'14px', color:'#8a94a6', margin:0 }}>Share your achievement</p>
         </div>
 
-        {/* Certificate */}
-        <div style={{ background:'#fff', border:'1px solid rgba(0,0,0,0.07)', borderRadius:'20px', overflow:'hidden', boxShadow:'0 16px 48px rgba(0,0,0,0.1)', marginBottom:'28px', position:'relative' }}>
+        {/* Certificate — this is an earned achievement, so it gets a proper reveal, not just a fade */}
+        <div className="anim-scale-in d1 hover-lift" style={{ background:'#fff', border:'1px solid rgba(0,0,0,0.07)', borderRadius:'20px', overflow:'hidden', boxShadow:'0 16px 48px rgba(0,0,0,0.1)', marginBottom:'28px', position:'relative' }}>
           <div style={{ height:'8px', background:'linear-gradient(90deg,#2e87c3,#8c64ff,#3ee87a)' }} />
           <div style={{ paddingTop: isMobile ? '32px' : '52px', paddingBottom: isMobile ? '36px' : '56px', paddingLeft: isMobile ? '24px' : '64px', paddingRight: isMobile ? '24px' : '64px', position:'relative', overflow:'hidden' }}>
             {/* Watermark */}
@@ -112,12 +113,8 @@ export default function CertificatePage() {
 
             <div style={{ position:'relative', textAlign:'center' }}>
               {/* Logo */}
-              <div style={{ width:56, height:56, borderRadius:'16px', background:'linear-gradient(135deg,#2e87c3,#1e3a5f)', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 10px' }}>
-                <svg width="28" height="28" viewBox="0 0 20 20" fill="none">
-                  <path d="M8 4L3 10L8 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.95"/>
-                  <path d="M12.5 3.5L7.5 16.5" stroke="white" strokeWidth="1.6" strokeLinecap="round" opacity="0.55"/>
-                  <path d="M12 4L17 10L12 16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.95"/>
-                </svg>
+              <div style={{ width:56, height:56, margin:'0 auto 10px', display:'flex', alignItems:'center', justifyContent:'center' }}>
+                <Logo size={56} />
               </div>
               <div style={{ fontWeight:800, fontSize:'18px', color:'#0f1b2d', letterSpacing:'-0.3px' }}>Apps & Scripts Technologies</div>
               <div style={{ fontSize:'11px', color:'#8a94a6', marginTop:'3px', letterSpacing:'1px', textTransform:'uppercase' }}>Practical Tech Skills Platform</div>
@@ -159,22 +156,22 @@ export default function CertificatePage() {
 
         {/* Action buttons */}
         <div style={{ display:'flex', gap:'12px', flexWrap:'wrap', marginBottom:'32px' }}>
-          <button onClick={() => window.print()} style={{ paddingTop:'11px', paddingBottom:'11px', paddingLeft:'24px', paddingRight:'24px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'14px', cursor:'pointer', boxShadow:'0 4px 14px rgba(74,158,255,0.35)' }}>
+          <button onClick={() => window.print()} className="press-btn" style={{ paddingTop:'11px', paddingBottom:'11px', paddingLeft:'24px', paddingRight:'24px', background:'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'14px', cursor:'pointer', boxShadow:'0 4px 14px rgba(74,158,255,0.35)' }}>
             ⬇ Download PDF
           </button>
-          <button onClick={handleCopy} style={{ paddingTop:'11px', paddingBottom:'11px', paddingLeft:'24px', paddingRight:'24px', background: copied ? 'rgba(62,232,122,0.13)' : '#fff', border:`1.5px solid ${copied ? '#3ee87a' : '#e2e6ed'}`, borderRadius:'10px', color: copied ? '#3ee87a' : '#1a1a2e', fontWeight:600, fontSize:'14px', cursor:'pointer' }}>
+          <button onClick={handleCopy} className="press-btn" style={{ paddingTop:'11px', paddingBottom:'11px', paddingLeft:'24px', paddingRight:'24px', background: copied ? 'rgba(62,232,122,0.13)' : '#fff', border:`1.5px solid ${copied ? '#3ee87a' : '#e2e6ed'}`, borderRadius:'10px', color: copied ? '#3ee87a' : '#1a1a2e', fontWeight:600, fontSize:'14px', cursor:'pointer', transition:'background 0.2s ease, border-color 0.2s ease, color 0.2s ease' }}>
             {copied ? '✓ Copied!' : '🔗 Copy Link'}
           </button>
         </div>
 
         {/* All certificates */}
         {allCerts.length > 1 && (
-          <div>
+          <div className="anim-slide-up d2">
             <h2 style={{ fontSize:'17px', fontWeight:700, color:'#1a1a2e', margin:'0 0 16px' }}>All Certificates</h2>
             <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2,1fr)', gap:'14px' }}>
-              {allCerts.map(c => (
+              {allCerts.map((c, i) => (
                 <Link key={c.id} href={`/student/certificates/${c.id}`} style={{ textDecoration:'none' }}>
-                  <div style={{ background:'#fff', border:`1.5px solid ${c.id === cert.id ? '#8c64ff' : 'rgba(0,0,0,0.07)'}`, borderRadius:'12px', padding:'16px', display:'flex', gap:'14px', alignItems:'center', cursor:'pointer' }}>
+                  <div className={`hover-lift anim-fade-in d${Math.min(i+1,6)}`} style={{ background:'#fff', border:`1.5px solid ${c.id === cert.id ? '#8c64ff' : 'rgba(0,0,0,0.07)'}`, borderRadius:'12px', padding:'16px', display:'flex', gap:'14px', alignItems:'center', cursor:'pointer' }}>
                     <div style={{ width:44, height:44, borderRadius:'12px', flexShrink:0, background: c.id === cert.id ? 'rgba(140,100,255,0.12)' : 'rgba(74,158,255,0.1)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'22px' }}>🏆</div>
                     <div style={{ flex:1, overflow:'hidden' }}>
                       <div style={{ fontWeight:600, fontSize:'14px', color:'#1a1a2e', marginBottom:'3px', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{c.course?.title}</div>
