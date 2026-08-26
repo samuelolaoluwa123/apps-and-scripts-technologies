@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import DashboardShell from '../../../components/layout/DashboardShell'
 import { supabase } from '../../../lib/supabase'
-import { COURSES, getTutor, getModuleCount, getLessonCount } from '../../../lib/courses'
+import { COURSES, getTutor, getModuleCount, getLessonCount, formatNaira } from '../../../lib/courses'
 
 /* ── defined outside main component ── */
 function Stars({ rating, size = 14 }) {
@@ -37,7 +37,9 @@ function EnrolCard({ course, hasCertificate, enrolled, enrolling, onEnrol, wishl
       </div>
       <div style={{ padding:'20px' }}>
         <div style={{ display:'flex', alignItems:'baseline', gap:'10px', marginBottom:'16px' }}>
-          <span style={{ fontSize:'26px', fontWeight:800, color:'#3ee87a' }}>Free</span>
+          <span style={{ fontSize:'26px', fontWeight:800, color: course.price === 0 ? '#3ee87a' : '#1a1a2e' }}>
+            {course.price === 0 ? 'Free' : formatNaira(course.price)}
+          </span>
           {!hasCertificate && (
             <span style={{ fontSize:'11px', fontWeight:700, color:'#8a94a6', background:'#f5f5f5', padding:'3px 9px', borderRadius:'20px' }}>No certificate</span>
           )}
@@ -51,7 +53,9 @@ function EnrolCard({ course, hasCertificate, enrolled, enrolling, onEnrol, wishl
           </Link>
         ) : (
           <button onClick={onEnrol} disabled={enrolling} className="press-btn" style={{ width:'100%', padding:'13px', background: enrolling?'#b0b8c8':'linear-gradient(135deg,#2e87c3,#1d5a82)', border:'none', borderRadius:'10px', color:'#fff', fontWeight:700, fontSize:'15px', cursor: enrolling?'not-allowed':'pointer', marginBottom:'10px', boxShadow: enrolling?'none':'0 4px 16px rgba(74,158,255,0.35)' }}>
-            {enrolling ? 'Enrolling...' : 'Enrol for Free'}
+            {enrolling
+              ? (course.price === 0 ? 'Enrolling...' : 'Redirecting...')
+              : (course.price === 0 ? 'Enrol for Free' : `Pay ${formatNaira(course.price)} to Enrol`)}
           </button>
         )}
 
@@ -109,6 +113,11 @@ export default function CourseDetailPage() {
   async function handleEnrol() {
     if (!userId) { router.push('/auth'); return }
     if (enrolled || enrolling) return
+
+    if (course.price > 0) {
+      return handlePayment()
+    }
+
     setEnrolling(true)
     try {
       const { error } = await supabase.from('enrollments').insert({
@@ -126,6 +135,26 @@ export default function CourseDetailPage() {
       console.error('Enrol error:', err)
       alert('Enrollment failed: ' + err.message)
     } finally {
+      setEnrolling(false)
+    }
+  }
+
+  // Paid course — start a Paystack transaction server-side, then send the
+  // browser to Paystack's hosted checkout.
+  async function handlePayment() {
+    setEnrolling(true)
+    try {
+      const res = await fetch('/api/payments/initialize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ courseId }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Could not start payment.')
+      window.location.href = data.authorization_url
+    } catch (err) {
+      console.error('Payment init error:', err)
+      alert('Could not start payment: ' + err.message)
       setEnrolling(false)
     }
   }
@@ -152,7 +181,11 @@ export default function CourseDetailPage() {
             <div>
               <div style={{ display:'flex', gap:'8px', marginBottom:'12px', flexWrap:'wrap' }}>
                 <span style={{ background:'rgba(74,158,255,0.2)', color:'#2e87c3', fontSize:'11px', fontWeight:700, padding:'3px 10px', borderRadius:'20px', textTransform:'uppercase' }}>{course.category}</span>
-                <span style={{ background:'rgba(62,232,122,0.15)', color:'#3ee87a', fontSize:'11px', fontWeight:700, padding:'3px 10px', borderRadius:'20px' }}>FREE</span>
+                {course.price === 0 ? (
+                  <span style={{ background:'rgba(62,232,122,0.15)', color:'#3ee87a', fontSize:'11px', fontWeight:700, padding:'3px 10px', borderRadius:'20px' }}>FREE</span>
+                ) : (
+                  <span style={{ background:'rgba(74,158,255,0.2)', color:'#2e87c3', fontSize:'11px', fontWeight:700, padding:'3px 10px', borderRadius:'20px' }}>{formatNaira(course.price)}</span>
+                )}
               </div>
 
               <h1 style={{ color:'#fff', fontWeight:800, fontSize: isMobile?'22px':'30px', lineHeight:1.25, margin:'0 0 12px', letterSpacing:'-0.5px' }}>{course.title}</h1>

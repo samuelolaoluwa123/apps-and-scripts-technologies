@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import DashboardShell from '../../components/layout/DashboardShell'
-import { COURSES, getTutor, getLessonCount } from '../../lib/courses'
+import { COURSES, getTutor, getLessonCount, formatNaira } from '../../lib/courses'
 import { supabase } from '../../lib/supabase'
 
 const CATEGORIES = ['All', 'Web Development', 'Data Science', 'AI & Content', 'No-Code']
@@ -60,15 +60,19 @@ export default function CoursesPage() {
     }
   }
 
-  async function handleEnroll(courseId) {
+  async function handleEnroll(course) {
     if (!userId) { router.push('/auth'); return }
-    if (enrolled[courseId] || enrolling[courseId]) return
+    if (enrolled[course.id] || enrolling[course.id]) return
 
-    setEnrolling(prev => ({ ...prev, [courseId]: true }))
+    if (course.price > 0) {
+      return handlePayment(course)
+    }
+
+    setEnrolling(prev => ({ ...prev, [course.id]: true }))
     try {
       const { error } = await supabase.from('enrollments').insert({
         student_id: userId,
-        course_id: courseId,
+        course_id: course.id,
         status: 'active',
         progress_pct: 0,
       })
@@ -79,15 +83,35 @@ export default function CoursesPage() {
       await supabase.rpc('increment_xp', { user_id: userId, amount: 15 })
 
       // Mark as enrolled locally then navigate directly into the course
-      setEnrolled(prev => ({ ...prev, [courseId]: true }))
+      setEnrolled(prev => ({ ...prev, [course.id]: true }))
 
       // Go to course detail page so student sees what they enrolled in
-      router.push(`/courses/${courseId}`)
+      router.push(`/courses/${course.id}`)
     } catch (err) {
       console.error('Enroll error:', err)
       alert('Enrollment failed: ' + err.message)
     } finally {
-      setEnrolling(prev => ({ ...prev, [courseId]: false }))
+      setEnrolling(prev => ({ ...prev, [course.id]: false }))
+    }
+  }
+
+  // Paid course — start a Paystack transaction server-side, then send the
+  // browser to Paystack's hosted checkout.
+  async function handlePayment(course) {
+    setEnrolling(prev => ({ ...prev, [course.id]: true }))
+    try {
+      const res = await fetch('/api/payments/initialize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ courseId: course.id }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Could not start payment.')
+      window.location.href = data.authorization_url
+    } catch (err) {
+      console.error('Payment init error:', err)
+      alert('Could not start payment: ' + err.message)
+      setEnrolling(prev => ({ ...prev, [course.id]: false }))
     }
   }
 
@@ -113,9 +137,9 @@ export default function CoursesPage() {
             <div style={{ position:'relative' }}>
               <span className="anim-slide-up" style={{ fontSize:'11px', fontWeight:700, letterSpacing:'1.5px', color:'rgba(255,255,255,0.4)', textTransform:'uppercase' }}>Apps & Scripts Technologies</span>
               <h1 className="anim-slide-up" style={{ fontSize: isTablet ? '26px' : '32px', fontWeight:800, color:'#fff', margin:'8px 0 6px', letterSpacing:'-0.5px' }}>Browse all courses</h1>
-              <p className="anim-slide-up" style={{ fontSize:'14px', color:'rgba(255,255,255,0.5)', margin:'0 0 20px' }}>4 beginner-friendly courses · Taught by our expert tutor team · 100% free</p>
+              <p className="anim-slide-up" style={{ fontSize:'14px', color:'rgba(255,255,255,0.5)', margin:'0 0 20px' }}>4 beginner-friendly courses · Taught by our expert tutor team</p>
               <div style={{ display:'flex', gap:'16px' }}>
-                {[{ val:'4', label:'Courses' },{ val:'4', label:'Expert Tutors' },{ val:'100%', label:'Free' }].map((s, i) => (
+                {[{ val:'4', label:'Courses' },{ val:'4', label:'Expert Tutors' },{ val:'₦50k', label:'Per Course' }].map((s, i) => (
                   <div key={s.label} className={`hover-lift anim-scale-in d${i+1}`} style={{ background:'rgba(255,255,255,0.07)', padding:'10px 20px', borderRadius:'10px', textAlign:'center' }}>
                     <div style={{ fontSize:'20px', fontWeight:800, color:'#2e87c3' }}>{s.val}</div>
                     <div style={{ fontSize:'11px', color:'rgba(255,255,255,0.4)', marginTop:'2px' }}>{s.label}</div>
@@ -184,7 +208,9 @@ export default function CoursesPage() {
                       </div>
 
                       <div style={{ marginTop:'auto', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-                        <div style={{ fontWeight:800, fontSize:'16px', color:'#3ee87a' }}>Free</div>
+                        <div style={{ fontWeight:800, fontSize:'16px', color: course.price === 0 ? '#3ee87a' : '#1a1a2e' }}>
+                          {course.price === 0 ? 'Free' : formatNaira(course.price)}
+                        </div>
 
                         {/* Only show Continue if enrolled, only show Enrol if not enrolled */}
                         {isEnrolled ? (
@@ -195,12 +221,12 @@ export default function CoursesPage() {
                           </Link>
                         ) : (
                           <button
-                            onClick={() => handleEnroll(course.id)}
+                            onClick={() => handleEnroll(course)}
                             disabled={isEnrolling}
                             className="press-btn"
                             style={{ padding:'7px 16px', border:'none', borderRadius:'8px', cursor: isEnrolling ? 'not-allowed' : 'pointer', fontSize:'13px', fontWeight:700, background: isEnrolling ? '#e2e6ed' : 'linear-gradient(135deg,#2e87c3,#1d5a82)', color: isEnrolling ? '#b0b8c8' : '#fff', boxShadow: isEnrolling ? 'none' : '0 2px 8px rgba(74,158,255,0.3)' }}
                           >
-                            {isEnrolling ? 'Enrolling...' : 'Enrol Free'}
+                            {isEnrolling ? (course.price === 0 ? 'Enrolling...' : 'Redirecting...') : (course.price === 0 ? 'Enrol Free' : 'Enrol Now')}
                           </button>
                         )}
                       </div>

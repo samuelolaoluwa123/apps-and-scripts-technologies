@@ -6,6 +6,7 @@ import { supabase } from '../../../../lib/supabase'
 import { COURSES, getTutor } from '../../../../lib/courses'
 import VideoPlayer from '../../../../components/video/VideoPlayer'
 import BadgeCelebrationModal from '../../../../components/gamification/BadgeCelebrationModal'
+import AITutorChat from '../../../../components/student/AITutorChat'
 import { checkAndAwardBadge, checkMultipleBadges } from '../../../../lib/badges'
 
 /* ── Tab content — defined outside main component ── */
@@ -531,7 +532,7 @@ export default function TakeCoursePage() {
   }
 
   const isDone = completedLessons[lesson?.id]
-  const TABS = ['overview', 'notes', 'resources', 'discussion']
+  const TABS = ['overview', 'ai tutor', 'notes', 'resources', 'discussion']
   const isQuizLesson = lesson?.type === 'quiz'
 
   return (
@@ -614,6 +615,7 @@ export default function TakeCoursePage() {
             </div>
             <div style={{ padding: isMobile?'16px':'24px' }}>
               {activeTab === 'overview'   && <OverviewTab course={course} tutor={tutor} />}
+              {activeTab === 'ai tutor'   && <AITutorChat lesson={lesson} />}
               {activeTab === 'notes'      && <NotesTab notes={notes} noteText={noteText} onNoteChange={setNoteText} onSave={saveNote} />}
               {activeTab === 'resources'  && <ResourcesTab />}
               {activeTab === 'discussion' && <DiscussionTab comments={comments} commentText={commentText} onCommentChange={setCommentText} onPost={postComment} />}

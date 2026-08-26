@@ -2,10 +2,53 @@
 // Server-only route — the ANTHROPIC_API_KEY never reaches the browser.
 // Requires ANTHROPIC_API_KEY to be set in your project's environment variables
 // (.env.local for dev, and your hosting provider's env settings for production).
+//
+// Uses the official Anthropic SDK's structured-output support (client.messages.parse
+// + a Zod schema) so the response shape is validated by the API itself, rather than
+// asking the model to emit raw JSON and hoping it doesn't wrap it in prose or
+// markdown fences.
 
-export async function POST(req) {
+import Anthropic from '@anthropic-ai/sdk'
+import { z } from 'zod'
+import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod'
+import { createSupabaseServerClient } from '../../../../lib/supabaseServer'
+
+// AI generation can comfortably exceed Vercel's default serverless timeout (10s on
+// Hobby). This raises the ceiling for this route specifically. Still bounded — a
+// hung request fails after 60s rather than hanging indefinitely.
+export const maxDuration = 60
+
+const client = new Anthropic()
+
+const QuizQuestionSchema = z.object({
+  question: z.string(),
+  options: z.array(z.string()).length(4),
+  correct_index: z.number().int().min(0).max(3),
+  explanation: z.string(),
+})
+
+export async function POST(request) {
   try {
-    const { lessonContent, topic, numQuestions } = await req.json()
+    // Each call spends real Anthropic credits, so this can't be left open —
+    // require a signed-in instructor rather than just "some session exists".
+    const supabase = await createSupabaseServerClient()
+    const { data: { user }, error: authErr } = await supabase.auth.getUser()
+
+    if (authErr || !user) {
+      return Response.json({ error: 'You must be signed in to generate quiz questions.' }, { status: 401 })
+    }
+
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', user.id)
+      .single()
+
+    if (profile?.role !== 'instructor') {
+      return Response.json({ error: 'Only instructors can generate quiz questions.' }, { status: 403 })
+    }
+
+    const { lessonContent, topic, numQuestions } = await request.json()
 
     if (!lessonContent || lessonContent.trim().length < 20) {
       return Response.json(
@@ -16,6 +59,12 @@ export async function POST(req) {
 
     const count = Math.min(Math.max(parseInt(numQuestions) || 20, 1), 30)
 
+    // Built per-request so the schema itself enforces the exact question count,
+    // rather than trusting the prompt and truncating/padding after the fact.
+    const QuizOutputSchema = z.object({
+      questions: z.array(QuizQuestionSchema).length(count),
+    })
+
     const systemPrompt = `You are an assistant that writes multiple-choice quiz questions for an online course.
 Given lesson content, generate exactly ${count} multiple-choice questions that test understanding of that material.
 
@@ -25,73 +74,46 @@ Rules:
 - Include a short explanation (1-2 sentences) for why the correct answer is right.
 - Questions should be clear, unambiguous, and appropriate for a beginner-to-intermediate learner.
 - Do not include questions that require seeing an image, diagram, or code the student cannot see.
-- Vary question difficulty and phrasing style across the set.
-- Respond with ONLY a JSON array, no prose, no markdown code fences, no explanation outside the JSON.
-
-Format exactly like this:
-[
-  {
-    "question": "string",
-    "options": ["string", "string", "string", "string"],
-    "correct_index": 0,
-    "explanation": "string"
-  }
-]`
+- Vary question difficulty and phrasing style across the set.`
 
     const userPrompt = `Topic: ${topic || 'General lesson content'}\n\nLesson content:\n${lessonContent}`
 
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': process.env.ANTHROPIC_API_KEY,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 4096,
-        system: systemPrompt,
-        messages: [{ role: 'user', content: userPrompt }],
-      }),
+    const response = await client.messages.parse({
+      model: 'claude-opus-5',
+      max_tokens: 16000,
+      // Structured extraction from provided text, not open-ended reasoning —
+      // medium effort keeps latency reasonable for a request-response UI flow
+      // while still using the requested model.
+      output_config: { effort: 'medium', format: zodOutputFormat(QuizOutputSchema) },
+      system: systemPrompt,
+      messages: [{ role: 'user', content: userPrompt }],
     })
 
-    if (!response.ok) {
-      const errText = await response.text()
-      console.error('Anthropic API error:', errText)
-      return Response.json({ error: 'The AI service returned an error. Please try again.' }, { status: 502 })
-    }
-
-    const data = await response.json()
-    const rawText = data.content?.find(b => b.type === 'text')?.text || ''
-
-    // Strip markdown code fences if the model added them despite instructions
-    const cleaned = rawText.trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '')
-
-    let questions
-    try {
-      questions = JSON.parse(cleaned)
-    } catch (parseErr) {
-      console.error('Failed to parse AI response as JSON:', cleaned)
+    if (!response.parsed_output) {
+      console.error('generate-quiz: structured output failed to parse. stop_reason:', response.stop_reason)
       return Response.json({ error: 'The AI response could not be read. Please try generating again.' }, { status: 502 })
     }
 
-    if (!Array.isArray(questions) || questions.length === 0) {
-      return Response.json({ error: 'The AI did not return any usable questions. Please try again.' }, { status: 502 })
-    }
-
-    // Basic shape validation — drop any malformed entries rather than failing the whole batch
-    const validQuestions = questions.filter(q =>
-      q && typeof q.question === 'string' &&
-      Array.isArray(q.options) && q.options.length === 4 &&
-      typeof q.correct_index === 'number' && q.correct_index >= 0 && q.correct_index <= 3
-    )
-
-    if (validQuestions.length === 0) {
-      return Response.json({ error: 'The AI response did not contain valid questions. Please try again.' }, { status: 502 })
-    }
-
-    return Response.json({ questions: validQuestions })
+    return Response.json({ questions: response.parsed_output.questions })
   } catch (err) {
+    // Most-specific-first — a single broad catch loses the distinction between
+    // retryable (rate limit, transient API error) and non-retryable (bad input) failures.
+    if (err instanceof Anthropic.BadRequestError) {
+      console.error('Anthropic bad request:', err.message)
+      return Response.json({ error: 'The AI request was invalid. Please try again.' }, { status: 400 })
+    }
+    if (err instanceof Anthropic.AuthenticationError) {
+      console.error('Anthropic auth error — check ANTHROPIC_API_KEY:', err.message)
+      return Response.json({ error: 'The AI service is not configured correctly. Contact support.' }, { status: 500 })
+    }
+    if (err instanceof Anthropic.RateLimitError) {
+      console.error('Anthropic rate limit hit:', err.message)
+      return Response.json({ error: 'The AI service is busy right now. Please try again in a moment.' }, { status: 429 })
+    }
+    if (err instanceof Anthropic.APIError) {
+      console.error('Anthropic API error:', err.status, err.message)
+      return Response.json({ error: 'The AI service returned an error. Please try again.' }, { status: 502 })
+    }
     console.error('generate-quiz route error:', err)
     return Response.json({ error: 'Something went wrong generating questions. Please try again.' }, { status: 500 })
   }
