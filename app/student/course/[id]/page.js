@@ -10,9 +10,15 @@ import AITutorChat from '../../../../components/student/AITutorChat'
 import { checkAndAwardBadge, checkMultipleBadges } from '../../../../lib/badges'
 
 /* ── Tab content — defined outside main component ── */
-function OverviewTab({ course, tutor }) {
+function OverviewTab({ course, tutor, studyGuide }) {
   return (
     <div className="anim-fade-in">
+      {studyGuide && (
+        <div style={{ background:'rgba(74,158,255,0.06)', border:'1px solid rgba(74,158,255,0.2)', borderRadius:'12px', padding:'16px', marginBottom:'20px' }}>
+          <h3 style={{ fontSize:'14px', fontWeight:700, color:'#2e87c3', margin:'0 0 10px', display:'flex', alignItems:'center', gap:'6px' }}>✨ Study Guide</h3>
+          <div style={{ fontSize:'13.5px', color:'#444', lineHeight:1.7, whiteSpace:'pre-wrap' }}>{studyGuide}</div>
+        </div>
+      )}
       <h3 style={{ fontSize:'16px', fontWeight:700, color:'#1a1a2e', margin:'0 0 12px' }}>About this course</h3>
       <p style={{ fontSize:'14px', color:'#444', lineHeight:1.75, margin:'0 0 20px' }}>{course.description}</p>
       <h3 style={{ fontSize:'16px', fontWeight:700, color:'#1a1a2e', margin:'0 0 12px' }}>What you'll learn</h3>
@@ -197,6 +203,7 @@ export default function TakeCoursePage() {
   const [notEnrolled, setNotEnrolled] = useState(false)
   const [loading, setLoading]       = useState(true)
   const [quizForLesson, setQuizForLesson] = useState(null) // real quiz row for the current lesson, if type === 'quiz'
+  const [studyGuide, setStudyGuide] = useState(null) // AI-generated, from courses.study_guide — null if none published yet
   const intervalRef                 = useRef(null)
 
   useEffect(() => {
@@ -241,6 +248,15 @@ export default function TakeCoursePage() {
       setLoading(false)
       return
     }
+
+    // AI-generated study guide, if the instructor has published one — separate
+    // fetch since course metadata otherwise comes from lib/courses.js, not the DB.
+    const { data: courseRow } = await supabase
+      .from('courses')
+      .select('study_guide')
+      .eq('id', courseId)
+      .single()
+    setStudyGuide(courseRow?.study_guide || null)
 
     // Fetch groups (for ordering) and modules for this course
     const { data: groupsData } = await supabase
@@ -614,7 +630,7 @@ export default function TakeCoursePage() {
               ))}
             </div>
             <div style={{ padding: isMobile?'16px':'24px' }}>
-              {activeTab === 'overview'   && <OverviewTab course={course} tutor={tutor} />}
+              {activeTab === 'overview'   && <OverviewTab course={course} tutor={tutor} studyGuide={studyGuide} />}
               {activeTab === 'ai tutor'   && <AITutorChat lesson={lesson} />}
               {activeTab === 'notes'      && <NotesTab notes={notes} noteText={noteText} onNoteChange={setNoteText} onSave={saveNote} />}
               {activeTab === 'resources'  && <ResourcesTab />}
