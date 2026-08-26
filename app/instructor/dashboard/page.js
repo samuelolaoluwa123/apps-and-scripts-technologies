@@ -7,6 +7,7 @@ import { supabase } from '../../../lib/supabase'
 import QuizScheduleManager from '../../../components/instructor/QuizScheduleManager'
 import LessonVideoManager from '../../../components/instructor/LessonVideoManager'
 import AIQuizGenerator from '../../../components/instructor/AIQuizGenerator'
+import AIStudyGuideGenerator from '../../../components/instructor/AIStudyGuideGenerator'
 import LiveClassManager from '../../../components/instructor/LiveClassManager'
 
 const BARS = [
@@ -327,6 +328,11 @@ export default function InstructorDashboard() {
             {/* AI Quiz Generator — Phase D, Feature 3 */}
             <Card className="anim-slide-up d3" style={{ padding:cardPad }}>
               <AIQuizGenerator quizzes={quizzes} />
+            </Card>
+
+            {/* AI Study Guide Generator */}
+            <Card className="anim-slide-up d3" style={{ padding:cardPad }}>
+              <AIStudyGuideGenerator courses={courses} />
             </Card>
 
             {/* Live Classes */}
