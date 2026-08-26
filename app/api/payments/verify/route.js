@@ -5,12 +5,13 @@
 // this route exists so the student sees an immediate result in the browser.
 
 import { createSupabaseServerClient } from '../../../../lib/supabaseServer'
-import { supabaseAdmin } from '../../../../lib/supabaseAdmin'
+import { getSupabaseAdmin } from '../../../../lib/supabaseAdmin'
 import { verifyAndProcessPayment } from '../../../../lib/paystack'
 
 export async function POST(request) {
   try {
     const supabase = await createSupabaseServerClient()
+    const supabaseAdmin = getSupabaseAdmin()
     const { data: { user }, error: authErr } = await supabase.auth.getUser()
 
     if (authErr || !user) {

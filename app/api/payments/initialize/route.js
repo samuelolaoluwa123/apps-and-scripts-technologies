@@ -4,11 +4,12 @@
 // a pending row in `transactions`, then asks Paystack to open a checkout.
 
 import { createSupabaseServerClient } from '../../../../lib/supabaseServer'
-import { supabaseAdmin } from '../../../../lib/supabaseAdmin'
+import { getSupabaseAdmin } from '../../../../lib/supabaseAdmin'
 
 export async function POST(request) {
   try {
     const supabase = await createSupabaseServerClient()
+    const supabaseAdmin = getSupabaseAdmin()
     const { data: { user }, error: authErr } = await supabase.auth.getUser()
 
     if (authErr || !user) {
